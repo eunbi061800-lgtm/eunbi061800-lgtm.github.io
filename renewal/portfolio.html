@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>포트폴리오 | 도어릿(DOORLIT) 홈페이지 제작 샘플</title>
+<meta name="description" content="도어릿(DOORLIT)이 직접 제작한 홈페이지 제작 샘플을 업종별로 확인하세요. 뷰티·살롱, F&B·프랜차이즈, 전문직·병의원, 부동산·숙박·생활. 모든 카드는 SAMPLE 예시입니다.">
+<meta name="theme-color" content="#0B1220">
+<meta property="og:title" content="포트폴리오 | 도어릿(DOORLIT) 홈페이지 제작 샘플">
+<meta property="og:description" content="업종별로 직접 만든 홈페이지 제작 샘플. 모든 카드에는 SAMPLE 표기가 있습니다.">
+<meta property="og:image" content="assets/img/previews/mockup-hair-salon.jpg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/img/favicon-192.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sunn-us/SUITE/fonts/variable/woff2/SUITE-Variable.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<header class="site-header is-scrolled" id="siteHeader">
+  <div class="container nav-row">
+    <a class="brand" href="index.html" aria-label="도어릿 홈으로">
+      <img src="assets/img/doorlit-logo-96.png" alt="도어릿 로고" width="96" height="96">
+      <span class="brand-txt">
+        <strong>DOORLIT</strong>
+        <span>도어릿 · 1인 웹 스튜디오</span>
+      </span>
+    </a>
+    <nav class="nav-desktop" aria-label="주요 메뉴">
+      <a href="index.html#numbers">도어릿 숫자</a>
+      <a href="portfolio.html" aria-current="page">포트폴리오</a>
+      <a href="index.html#process">프로세스</a>
+      <a href="index.html#pricing">정찰제·계산기</a>
+      <a href="index.html#ai-search">AI 검색</a>
+      <a href="index.html#faq">FAQ</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="nav-pf" href="index.html#contact">1:1 상담</a>
+      <a class="btn btn-yellow btn-sm" href="https://open.kakao.com/o/sUJMxbYi" target="_blank" rel="noopener">카톡 무료 상담</a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mobileDrawer">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="mobile-drawer" id="mobileDrawer">
+  <a href="index.html#numbers">도어릿 숫자 <span>01</span></a>
+  <a href="portfolio.html">포트폴리오 <span>02</span></a>
+  <a href="index.html#process">5단계 프로세스 <span>03</span></a>
+  <a href="index.html#pricing">정찰제·계산기 <span>04</span></a>
+  <a href="index.html#geo-check">무료 AI 진단 <span>05</span></a>
+  <a href="index.html#ai-search">AI 검색(SEO·AEO·GEO) <span>06</span></a>
+  <a href="index.html#contact">1:1 상담 신청 <span>07</span></a>
+  <div class="drawer-cta">
+    <a class="btn btn-yellow" href="https://open.kakao.com/o/sUJMxbYi" target="_blank" rel="noopener">카톡 무료 상담</a>
+    <a class="btn btn-outline" href="tel:050406669304">전화 상담</a>
+  </div>
+</div>
+
+<main>
+<!-- ===== PORTFOLIO HERO ===== -->
+<section class="pf-hero">
+  <div class="container">
+    <p class="eyebrow">PORTFOLIO · SAMPLE WORKS</p>
+    <h1>업종별로 직접 만든<br><span class="hl">홈페이지 제작 샘플</span>.</h1>
+    <p>모든 카드는 예시 브랜드로 만든 <strong style="color:#fff">SAMPLE</strong>입니다. 가짜 목업 그림이 아니라 실제로 클릭하고 스크롤할 수 있는 라이브 페이지이며, 업종별 탭으로 골라 볼 수 있습니다.</p>
+    <div class="pf-hero-chips">
+      <span><i></i>라이브 샘플 <b>16종</b></span>
+      <span><i></i>제작 예정 <b>4종</b></span>
+      <span><i></i>모든 카드 <b>SAMPLE</b> 표기</span>
+      <span><i></i>1섹션 <b>30,000원</b>부터</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PORTFOLIO LIST ===== -->
+<section class="pf-page" aria-label="포트폴리오 샘플 목록">
+  <div class="pf-filter-bar">
+    <div class="container">
+      <div class="pf-tabs" role="tablist" aria-label="업종별 포트폴리오 분류">
+        <button type="button" class="pf-tab" role="tab" aria-selected="true" data-filter="all">전체 <small>20</small></button>
+        <button type="button" class="pf-tab" role="tab" aria-selected="false" data-filter="beauty">뷰티·살롱 <small>4</small></button>
+        <button type="button" class="pf-tab" role="tab" aria-selected="false" data-filter="fnb">F&B·프랜차이즈 <small>5</small></button>
+        <button type="button" class="pf-tab" role="tab" aria-selected="false" data-filter="pro">전문직·병의원 <small>6</small></button>
+        <button type="button" class="pf-tab" role="tab" aria-selected="false" data-filter="life">부동산·숙박·생활 <small>5</small></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <p class="pf-count" id="pfCount">전체 20종 · 라이브 16종 + 제작 예정 4종</p>
+
+    <div class="pf-grid-page" id="pfGrid">
+
+      <!-- NEW 01 · hair salon -->
+      <article class="pf-item" data-cat="beauty" data-type="live">
+        <div class="thumb">
+          <span class="badge-sample">SAMPLE</span>
+          <span class="badge-tier is-new">NEW · STANDARD</span>
+          <img src="assets/img/previews/mockup-hair-salon.jpg" alt="살롱 드 무드 헤어살롱 홈페이지 제작 샘플 목업" width="1672" height="941">
+        </div>
+        <div class="body">
+          <p class="meta">뷰티·살롱 · 헤어살롱 <span class="new">NEW</span></p>
+          <h3>살롱 드 무드 <span class="price">99,000원 기준</span></h3>
+          <p class="desc">한남동 예약제 프리미엄 헤어살롱. 시술 정찰가 메뉴 탭, 디자이너 소개, 시술 전후 갤러리, 예약 폼을 담은 5섹션 랜딩입니다.</p>
+          <div class="tags"><span>STANDARD · 5섹션</span><span>시술 메뉴·정찰가 탭</span><span>예약 폼·모달</span></div>
+          <div class="actions">
+            <button type="button" class="primary" data-preview="hair-salon">샘플 미리보기</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- NEW 02 · franchise -->
+      <article class="pf-item" data-cat="fnb" data-type="live">
+        <div class="thumb">
+          <span class="badge-sample">SAMPLE</span>
+          <span class="badge-tier is-new">NEW · PREMIUM</span>
+          <img src="assets/img/previews/mockup-franchise.jpg" alt="솥담 프랜차이즈 본사 홈페이지 제작 샘플 목업" width="1672" height="941">
+        </div>
+        <div class="body">
+          <p class="meta">F&B·프랜차이즈 · 솥밥 프랜차이즈 본사 <span class="new">NEW</span></p>
+          <h3>솥담 (SOOTDAM) <span class="price">649,000원 기준</span></h3>
+          <p class="desc">프리미엄 한식 솥밥 프랜차이즈 본사. 10페이지·총 50섹션 구성과 창업 수익성 계산기, 성공 사례 필터, 가맹 상담 폼을 담았습니다.</p>
+          <div class="tags"><span>PREMIUM · 10페이지</span><span>수익성 계산기</span><span>가맹 상담 폼</span></div>
+          <div class="actions">
+            <button type="button" class="primary" data-preview="franchise">샘플 미리보기</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- existing 01 roastery -->
+      <article class="pf-item" data-cat="fnb" data-type="live">
+        <div class="thumb">
+          <span class="badge-sample">SAMPLE</span>
+          <span class="badge-tier">MINI · 1섹션</span>
+          <img src="assets/img/previews/mockup-roastery.jpg" alt="로스터리 모노 1섹션 랜딩 페이지 목업" width="1672" height="941" loading="lazy">
+        </div>
+        <div class="body">
+          <p class="meta">F&B·프랜차이즈 · 스페셜티 커피</p>
+          <h3>로스터리 모노 <span class="price">30,000원</span></h3>
+          <p class="desc">성수동 스페셜티 커피 로스터리. 스크롤 없이 한 화면에서 브랜드 소개·핵심 정보·예약 버튼이 모두 마무리되는 1섹션 구성입니다.</p>
+          <div class="tags"><span>1섹션 완결</span><span>네이버 예약</span><span>오시는 길 팝업</span></div>
+          <div class="actions">
+            <a class="primary" href="https://doorlit.kr/portfolio/roastery/" target="_blank" rel="noopener">라이브 사이트 보기 ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- existing 02 jeongan -->
+      <article class="pf-item" data-cat="pro" data-type="live">
+        <div class="thumb">
+          <span class="badge-sample">SAMPLE</span>
+          <span class="badge-tier">MINI · 1섹션</span>
+          <img src="assets/img/previews/mockup-jeongan.jpg" alt="정안 컨설팅 1섹션 랜딩 페이지 목업" width="1672" height="941" loading="lazy">
+        </div>
+        <div class="body">
+          <p class="meta">전문직·병의원 · 1인 컨설팅</p>
+          <h3>정안 컨설팅 <span class="price">30,000원</span></h3>
+          <p class="desc">1인 스타트업·소상공인의 세무·자금·사업계획을 보는 1인 컨설팅 허브. 딥 네이비·코발트 톤의 한 화면 구성과 상담 예약 모달까지 담았습니다.</p>
+          <div class="tags"><span>1인 전문직</span><span>한 화면 완결</span><span>상담 예약 모달</span></div>
+          <div class="actions">
+            <a class="primary" href="https://doorlit.kr/portfolio/jeongan/" target="_blank" rel="noopener">라이브 사이트 보기 ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- existing 03 pet salon -->
+      <article class="pf-item" data-cat="life" data-type="live">
+        <div class="thumb">
+          <span class="badge-sample">SAMPLE</span>
+          <span class="badge-tier">STANDARD · 5섹션</span>
+          <img src="assets/img/previews/mockup-pet-salon.jpg" alt="온숲 펫살롱 & 호텔 홈페이지 샘플 목업" width="1672" height="941" loading="lazy">
+        </div>
+        <div class="body">
+          <p class="meta">부동산·숙박·생활 · 반려동물 미용·호텔</p>
+          <h3>온숲 펫살롱 &amp; 호텔 <span class="price">99,000원 기준</span></h3>
+          <p class="desc">연남동 프라이빗 펫살롱·호텔. 미용·스파·프리미엄 호텔·데이케어 유치원을 하루 세 팀 예약제로 운영하는 5섹션 랜딩입니다.</p>
+          <div class="tags"><span>프로그램 탭 요금표</span><span>예약 폼</span><span>24시간 CCTV</span></div>
+          <div class="actions">
+            <a class="primary" href="https://doorlit.kr/portfolio/pet-salon/" target="_blank" rel="noopener">라이브 사이트 보기 ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- existing 04 pt studio -->
+      <article class="pf-item" data-cat="beauty" data-type="live">
+        <div class="thumb">
+          <span class="badge-sample">SAMPLE</span>
+          <span class="badge-tier">STANDARD · 5섹션</span>
+          <img src="assets/img/previews/mockup-pt-studio.jpg" alt="볼트 랩 스튜디오 홈페이지 샘플 목업" width="1672" height="941" loading="lazy">
+        </div>
+        <div class="body">
+          <p class="meta">뷰티·살롱 · 1:1 PT·크로스핏</p>
+          <h3>볼트 랩 스튜디오 <span class="price">99,000원 기준</span></h3>
+          <p class="desc">성수동 220평 프라이빗 스튜디오. 1:1 퍼스널 트레이닝·크로스핏·복싱·바디프로필을 정찰제로 운영하는 5섹션 랜딩입니다.</p>
+          <div class="tags"><span>프로그램 탭 가격표</span><span>체험 신청 폼</span><span>FAQ 아코디언</span></div>
+          <div class="actions">
+            <a class="primary" href="https://doorlit.kr/portfolio/pt-studio/" target="_blank" rel="noopener">라이브 사이트 보기 ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- existing 05 bareun leaders -->
+      <article class="pf-item" data-cat="pro" data-type="live">
+        <div class="thumb">
+          <span class="badge-sample">SAMPLE</span>
+          <span class="badge-tier">DELUXE · 5페이지</span>
+          <img src="assets/img/previews/mockup-bareun-leaders.jpg" alt="바른리더스정형외과 5페이지 홈페이지 목업" width="1672" height="941" loading="lazy">
+        </div>
+        <div class="body">
+          <p class="meta">전문직·병의원 · 정형외과 클리닉</p>
+          <h3>바른리더스정형외과 <span class="price">299,000원 기준</span></h3>
+          <p class="desc">정형외과 전문의 3인 협진 비수술 통증 치료 클리닉. 진료 분야 탭 전환·의료진 약력·온라인 예약 폼과 휴진 안내 팝업까지 실제로 동작합니다.</p>
+          <div class="tags"><span>5페이지 구조</span><span>진료 탭 전환</span><span>예약 폼·공지 팝업</span></div>
+          <div class="actions">
+            <a class="primary" href="https://doorlit.kr/portfolio/bareun-leaders/" target="_blank" rel="noopener">라이브 사이트 보기 ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- existing 06 damon food -->
+      <article class="pf-item" data-cat="fnb" data-type="live">
+        <div class="thumb">
+          <span class="badge-sample">SAMPLE</span>
+          <span class="badge-tier">DELUXE · 5페이지</span>
+          <img src="assets/img/previews/mockup-damon-food.jpg" alt="담온식품 5페이지 홈페이지 목업" width="1672" height="941" loading="lazy">
+        </div>
+        <div class="body">
+          <p class="meta">F&B·프랜차이즈 · 식품 제조 B2B</p>
+          <h3>담온식품 <span class="price">299,000원 기준</span></h3>
+          <p class="desc">떡·면·소스 전문 식품 제조 기업. 제품 라인업 필터·생산 품질 공정·납품 OEM 문의까지 실제로 동작하는 기업형 5페이지입니다.</p>
+          <div class="tags"><span>제품 필터</span><span>납품·OEM 문의</span><span>B2B 제조</span></div>
+          <div class="actions">
+            <a class="primary" href="https://doorlit.kr/portfolio/damon-food/" target="_blank" rel="noopener">라이브 사이트 보기 ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- existing 07 math academy -->
+      <article class="pf-item" data-cat="pro" data-type="live">
+        <div class="thumb">
+          <span class="badge-sample">SAMPLE</span>
+          <span class="badge-tier">STANDARD + 옵션</span>
+          <img src="assets/img/previews/mockup-math.jpg" alt="결수학학원 홈페이지 샘플 화면" width="1280" height="720" loading="lazy">
+        </div>
+        <div class="body">
+          <p class="meta">전문직·병의원 · 수학·입시학원</p>
+          <h3>결수학학원 <span class="price">99,000원 + 섹션 추가</span></h3>
+          <p class="desc">기본 5섹션에 강사진·커리큘럼 탭·설명회 예약 폼까지 2섹션을 더한 7섹션 모델입니다. 섹션 추가 2개 35,000원이 적용됩니다.</p>
+          <div class="tags"><span>강사진 프로필</span><span>커리큘럼 탭</span><span>진단 테스트 예약</span></div>
+          <div class="actions">
+            <a class="primary" href="https://doorlit.kr/portfolio/math-academy/" target="_blank" rel="noopener">라이브 사이트 보기 ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- existing 08 pilates -->
+      <article class="pf-item" data-cat="beauty" data-type="live">
+        <div class="thumb">
+          <span class="badge-sample">SAMPLE</span>
+          <span class="badge-tier">STANDARD · 5섹션</span>
+          <img src="assets/img/previews/mockup-beauty.jpg" alt="온유 필라테스 홈페이지 목업" width="1672" height="941" loading="lazy">
+        </div>
+        <div class="body">
+          <p class="meta">뷰티·살롱 · 필라테스·PT</p>
+          <h3>온유 필라테스 <span class="price">99,000원 기준</span></h3>
+          <p class="desc">99,000원 기본 5섹션 기준으로 군더더기를 덜어내고 체험 수업 예약 폼·공간·오시는 길만 핵심 있게 담았습니다.</p>
+          <div class="tags"><span>체험 예약 폼</span><span>공간 갤러리</span><span>지도·주차 안내</span></div>
+          <div class="actions">
+            <a class="primary" href="https://doorlit.kr/portfolio/pilates/" target="_blank" rel="noopener">라이브 사이트 보기 ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- existing 09 interior -->
+      <article class="pf-item" data-cat="life" data-type="live">
+        <div class="thumb">
+          <span class="badge-sample">SAMPLE</span>
+          <span class="badge-tier">STANDARD · 5섹션</span>
+          <img src="assets/img/previews/mockup-consulting.jpg" alt="더결 인테리어 홈페이지 목업" width="1672" height="941" loading="lazy">
+        </div>
+        <div class="body">
+          <p class="meta">부동산·숙박·생활 · 인테리어</p>
+          <h3>더결 인테리어 <span class="price">99,000원 기준</span></h3>
+          <p class="desc">무게감 있는 네이비·차콜 톤에 시공사례·진행 프로세스·무료 견적 폼까지 5섹션 안에 군더더기 없이 담았습니다.</p>
+          <div class="tags"><span>시공사례 그리드</span><span>무료 견적 폼</span><span>진행 프로세스</span></div>
+          <div class="actions">
+            <a class="primary" href="https://doorlit.kr/portfolio/interior/" target="_blank" rel="noopener">라이브 사이트 보기 ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- existing 10 cleaning -->
+      <article class="pf-item" data-cat="life" data-type="live">
+        <div class="thumb">
+          <span class="badge-sample">SAMPLE</span>
+          <span class="badge-tier">STANDARD + 옵션</span>
+          <img src="assets/img/previews/mockup-cleaning.jpg" alt="바른홈케어 홈페이지 목업" width="1536" height="864" loading="lazy">
+        </div>
+        <div class="body">
+          <p class="meta">부동산·숙박·생활 · 입주청소·시공</p>
+          <h3>바른홈케어 <span class="price">99,000원 + 섹션 추가</span></h3>
+          <p class="desc">평형별 정찰제 단가표·전후 비교·후기·견적 폼까지 5섹션을 더한 10섹션 풀랜딩 모델입니다. 섹션 추가 옵션이 적용됩니다.</p>
+          <div class="tags"><span>정찰제 단가표</span><span>전후 비교</span><span>빠른 견적 폼</span></div>
+          <div class="actions">
+            <a class="primary" href="https://doorlit.kr/portfolio/cleaning/" target="_blank" rel="noopener">라이브 사이트 보기 ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- existing 11 cafe -->
+      <article class="pf-item" data-cat="fnb" data-type="live">
+        <div class="thumb">
+          <span class="badge-sample">SAMPLE</span>
+          <span class="badge-tier">STANDARD · 5섹션</span>
+          <img src="assets/img/previews/mockup-cafe.jpg" alt="밀과 아침 카페 홈페이지 목업" width="1672" height="941" loading="lazy">
+        </div>
+        <div class="body">
+          <p class="meta">F&B·프랜차이즈 · 카페·베이커리</p>
+          <h3>밀과 아침 <span class="price">99,000원 기준</span></h3>
+          <p class="desc">크림·에스프레소 톤으로 매장 분위기를 전하고, 시그니처 메뉴·단체 주문 폼·영업시간까지 5섹션에 압축했습니다.</p>
+          <div class="tags"><span>탭 메뉴판</span><span>단체 주문 폼</span><span>지도·영업시간</span></div>
+          <div class="actions">
+            <a class="primary" href="https://doorlit.kr/portfolio/cafe/" target="_blank" rel="noopener">라이브 사이트 보기 ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- existing 12 academy -->
+      <article class="pf-item" data-cat="pro" data-type="live">
+        <div class="thumb">
+          <span class="badge-sample">SAMPLE</span>
+          <span class="badge-tier">DELUXE · 5페이지</span>
+          <img src="assets/img/previews/mockup-academy.jpg" alt="이룸 영수학원 5페이지 홈페이지 샘플 화면" width="1672" height="941" loading="lazy">
+        </div>
+        <div class="body">
+          <p class="meta">전문직·병의원 · 학원·전문 기관</p>
+          <h3>이룸 영수학원 <span class="price">299,000원 기준</span></h3>
+          <p class="desc">메인·커리큘럼·강사진·수강후기·입학상담 5페이지 구성으로 정보량이 많은 학원·병원도 한눈에 읽히도록 정리했습니다.</p>
+          <div class="tags"><span>5페이지 구성</span><span>커리큘럼 로드맵</span><span>입학 상담 폼</span></div>
+          <div class="actions">
+            <a class="primary" href="https://doorlit.kr/portfolio/academy/" target="_blank" rel="noopener">라이브 사이트 보기 ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- existing 13 clinic -->
+      <article class="pf-item" data-cat="pro" data-type="live">
+        <div class="thumb">
+          <span class="badge-sample">SAMPLE</span>
+          <span class="badge-tier">DELUXE · 5페이지</span>
+          <img src="assets/img/previews/mockup-clinic.jpg" alt="단아한 한의원 5페이지 홈페이지 목업" width="1672" height="941" loading="lazy">
+        </div>
+        <div class="body">
+          <p class="meta">전문직·병의원 · 한의원·클리닉</p>
+          <h3>단아한 한의원 <span class="price">299,000원 기준</span></h3>
+          <p class="desc">한의원·클리닉을 위한 5페이지 디럭스 모델입니다. 진료 분야 탭 전환, 후기 필터 게시판, 초진·재진 예약 폼이 실제로 동작합니다.</p>
+          <div class="tags"><span>5페이지 구조</span><span>진료 탭·후기 필터</span><span>초진·재진 예약 폼</span></div>
+          <div class="actions">
+            <a class="primary" href="https://doorlit.kr/portfolio/clinic/" target="_blank" rel="noopener">라이브 사이트 보기 ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- existing 14 tax advisory -->
+      <article class="pf-item" data-cat="pro" data-type="live">
+        <div class="thumb">
+          <span class="badge-sample">SAMPLE</span>
+          <span class="badge-tier">PREMIUM · 10페이지</span>
+          <img src="assets/img/previews/mockup-tax.jpg" alt="도원 세무·경영 파트너스 10페이지 홈페이지 목업" width="1672" height="941" loading="lazy">
+        </div>
+        <div class="body">
+          <p class="meta">전문직·병의원 · 세무·경영 컨설팅</p>
+          <h3>도원 세무·경영 파트너스 <span class="price">649,000원 기준</span></h3>
+          <p class="desc">기장·신고부터 법인 전환·경정청구까지 담은 10페이지 풀기능 프리미엄 모델입니다. 기장료·절세 계산기, 사례 모달, 월별 세무 캘린더가 동작합니다.</p>
+          <div class="tags"><span>10페이지 구조</span><span>기장료 계산기</span><span>사례·칼럼 모달</span></div>
+          <div class="actions">
+            <a class="primary" href="https://doorlit.kr/portfolio/tax-advisory/" target="_blank" rel="noopener">라이브 사이트 보기 ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- UPCOMING 01 real estate -->
+      <article class="pf-item" data-cat="life" data-type="soon">
+        <div class="thumb">
+          <span class="badge-sample">SAMPLE</span>
+          <span class="badge-tier is-soon">제작 예정</span>
+          <div class="soon-visual" aria-hidden="true">
+            <div class="soon-wire"><div class="l w40"></div><div class="hero"></div><div class="row"><i></i><i></i><i></i></div><div class="l w70"></div></div>
+            <span class="soon-label">COMING SOON · 부동산</span>
+          </div>
+        </div>
+        <div class="body">
+          <p class="meta">부동산·숙박·생활 · 부동산 중개</p>
+          <h3>부동산 샘플 <span class="price">제작 예정</span></h3>
+          <p class="desc">매물 리스트·지도·상담 폼을 갖춘 부동산 중개업 샘플을 준비하고 있습니다. 실제로 동작하는 라이브 샘플로 공개 예정입니다.</p>
+          <div class="tags"><span>SAMPLE</span><span>매물·지도</span><span>제작 예정</span></div>
+          <div class="actions"><span class="primary disabled" aria-disabled="true">제작 예정</span></div>
+        </div>
+      </article>
+
+      <!-- UPCOMING 02 nail -->
+      <article class="pf-item" data-cat="beauty" data-type="soon">
+        <div class="thumb">
+          <span class="badge-sample">SAMPLE</span>
+          <span class="badge-tier is-soon">제작 예정</span>
+          <div class="soon-visual" aria-hidden="true">
+            <div class="soon-wire"><div class="l w40"></div><div class="hero"></div><div class="row"><i></i><i></i><i></i></div><div class="l w70"></div></div>
+            <span class="soon-label">COMING SOON · 네일샵</span>
+          </div>
+        </div>
+        <div class="body">
+          <p class="meta">뷰티·살롱 · 네일샵</p>
+          <h3>네일샵 샘플 <span class="price">제작 예정</span></h3>
+          <p class="desc">시술 가격표·디자인 갤러리·예약 폼 중심의 네일샵 샘플을 준비하고 있습니다. 실제로 동작하는 라이브 샘플로 공개 예정입니다.</p>
+          <div class="tags"><span>SAMPLE</span><span>가격표·갤러리</span><span>제작 예정</span></div>
+          <div class="actions"><span class="primary disabled" aria-disabled="true">제작 예정</span></div>
+        </div>
+      </article>
+
+      <!-- UPCOMING 03 restaurant -->
+      <article class="pf-item" data-cat="fnb" data-type="soon">
+        <div class="thumb">
+          <span class="badge-sample">SAMPLE</span>
+          <span class="badge-tier is-soon">제작 예정</span>
+          <div class="soon-visual" aria-hidden="true">
+            <div class="soon-wire"><div class="l w40"></div><div class="hero"></div><div class="row"><i></i><i></i><i></i></div><div class="l w70"></div></div>
+            <span class="soon-label">COMING SOON · 음식점</span>
+          </div>
+        </div>
+        <div class="body">
+          <p class="meta">F&B·프랜차이즈 · 음식점</p>
+          <h3>음식점 샘플 <span class="price">제작 예정</span></h3>
+          <p class="desc">메뉴판·위치·예약(단체 주문) 흐름을 담은 음식점 샘플을 준비하고 있습니다. 실제로 동작하는 라이브 샘플로 공개 예정입니다.</p>
+          <div class="tags"><span>SAMPLE</span><span>메뉴판·예약</span><span>제작 예정</span></div>
+          <div class="actions"><span class="primary disabled" aria-disabled="true">제작 예정</span></div>
+        </div>
+      </article>
+
+      <!-- UPCOMING 04 pension -->
+      <article class="pf-item" data-cat="life" data-type="soon">
+        <div class="thumb">
+          <span class="badge-sample">SAMPLE</span>
+          <span class="badge-tier is-soon">제작 예정</span>
+          <div class="soon-visual" aria-hidden="true">
+            <div class="soon-wire"><div class="l w40"></div><div class="hero"></div><div class="row"><i></i><i></i><i></i></div><div class="l w70"></div></div>
+            <span class="soon-label">COMING SOON · 펜션</span>
+          </div>
+        </div>
+        <div class="body">
+          <p class="meta">부동산·숙박·생활 · 펜션·숙박</p>
+          <h3>펜션 샘플 <span class="price">제작 예정</span></h3>
+          <p class="desc">객실 소개·요금·예약·오시는 길을 담은 펜션·숙박 샘플을 준비하고 있습니다. 실제로 동작하는 라이브 샘플로 공개 예정입니다.</p>
+          <div class="tags"><span>SAMPLE</span><span>객실·예약</span><span>제작 예정</span></div>
+          <div class="actions"><span class="primary disabled" aria-disabled="true">제작 예정</span></div>
+        </div>
+      </article>
+    </div>
+
+    <div class="pf-page-cta">
+      <div>
+        <h2>샘플과 같은 페이지,<br>카톡으로 바로 상담받으세요.</h2>
+        <p>업종과 참고하고 싶은 샘플 번호만 알려주시면, 필요한 페이지 구성과 견적을 바로 안내해 드립니다. 상담은 카카오톡 오픈채팅에서 진행합니다.</p>
+      </div>
+      <div class="cta-actions">
+        <a class="btn btn-yellow" href="https://open.kakao.com/o/sUJMxbYi" target="_blank" rel="noopener">카톡 1:1 무료 상담 <span class="arrow">→</span></a>
+        <a class="btn btn-outline" href="index.html#pricing">예상 비용 계산기</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="assets/img/doorlit-logo-96.png" alt="도어릿 로고" width="96" height="96">
+        <div>
+          <strong>DOORLIT · 도어릿 1인 웹 스튜디오</strong>
+          <small>아임웹 · 자체 코딩 홈페이지 제작</small>
+        </div>
+      </div>
+      <nav class="footer-links" aria-label="푸터 메뉴">
+        <a href="index.html">도어릿 홈</a>
+        <a href="index.html#pricing">정찰제·계산기</a>
+        <a href="index.html#ai-search">AI 검색</a>
+        <a href="https://open.kakao.com/o/sUJMxbYi" target="_blank" rel="noopener">카톡 오픈채팅</a>
+        <a href="https://kmong.com/@%EB%8F%84%EC%96%B4%EB%A6%BF" target="_blank" rel="noopener">크몽 @도어릿</a>
+      </nav>
+    </div>
+    <div class="footer-biz">
+      <span>상호 <b>도어릿컴퍼니</b></span>
+      <span>대표 <b>조은비</b></span>
+      <span>사업자등록번호 <b>803-03-02733</b></span>
+      <span>통신판매업 <b>신고 완료</b></span>
+      <span>전화 <b>0504-0666-9304</b></span>
+    </div>
+    <p class="footer-note">샘플 페이지에 등장하는 브랜드·주소·연락처는 모두 예시(SAMPLE)입니다. · © 2026 DOORLIT. · 검색·AI 노출 순위를 보장하지 않으며, 표시된 금액은 상담 후 확정됩니다.</p>
+  </div>
+</footer>
+
+<a class="floating-pf" href="https://open.kakao.com/o/sUJMxbYi" target="_blank" rel="noopener">카톡 상담 <span aria-hidden="true">→</span></a>
+<div class="sticky-cta" aria-label="빠른 상담 바">
+  <a class="btn btn-outline" href="index.html#pricing">가격 보기</a>
+  <a class="btn btn-yellow" href="https://open.kakao.com/o/sUJMxbYi" target="_blank" rel="noopener">카톡 무료 상담</a>
+</div>
+
+<!-- preview modal for the two new samples -->
+<div class="modal" id="previewModal" role="dialog" aria-modal="true" aria-labelledby="previewTitle" hidden>
+  <div class="modal-box modal-preview">
+    <button class="modal-close" type="button" data-close-modal aria-label="닫기">×</button>
+    <p class="eyebrow is-blue" style="margin-bottom:8px">SAMPLE PREVIEW</p>
+    <h3 id="previewTitle">샘플 미리보기</h3>
+    <img id="previewImg" src="assets/img/previews/mockup-hair-salon.jpg" alt="">
+    <p id="previewDesc"></p>
+    <div class="modal-chips" id="previewTags"></div>
+    <div class="modal-actions">
+      <a class="btn btn-yellow" href="https://open.kakao.com/o/sUJMxbYi" target="_blank" rel="noopener">이런 톤으로 상담하기</a>
+      <button class="btn btn-ghost-dark" type="button" data-close-modal>닫기</button>
+    </div>
+  </div>
+</div>
+
+<script src="assets/js/main.js"></script>
+<script src="assets/js/portfolio.js"></script>
+</body>
+</html>
