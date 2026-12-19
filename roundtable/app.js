@@ -38,6 +38,7 @@
     refsDraft: [],
     draft: { consensus: false, issues: false },
     refreshing: false,
+    refreshQueued: false,
     savingAgenda: false,
     pollTimer: null,
     scrollBottom: true,
@@ -318,7 +319,8 @@
   }
 
   async function refreshAll() {
-    if (!state.code || state.refreshing) return;
+    if (!state.code) return;
+    if (state.refreshing) { state.refreshQueued = true; return; }
     state.refreshing = true;
     const mySeq = state.seq;
     try {
@@ -351,6 +353,10 @@
       markSync(false, err && err.message ? err.message : '연결 오류');
     } finally {
       state.refreshing = false;
+      if (state.refreshQueued) {
+        state.refreshQueued = false;
+        setTimeout(() => { refreshAll(); }, 0);
+      }
     }
   }
 
