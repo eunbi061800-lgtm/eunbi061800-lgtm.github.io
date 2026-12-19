@@ -509,6 +509,7 @@ a{color:var(--brand-2)}
   }
   body.composer-open .composer-bar{display:none}
   .composer-mobile-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:-1px}
+  .reply-indicator .btn-x{flex:none;white-space:nowrap}
   .composer-mobile-title{font-size:12.5px;font-weight:800;color:var(--brand)}
   .composer-close-btn{font-size:12px;font-weight:700;border:1px solid var(--border);background:#F8FAFC;padding:3px 9px;border-radius:999px;color:var(--text-2)}
 
