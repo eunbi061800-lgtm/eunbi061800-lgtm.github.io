@@ -72,6 +72,8 @@ a{color:var(--brand-2)}
 .btn-outline:hover:not(:disabled){border-color:var(--brand-2);color:var(--brand);background:#F8FAFC}
 .btn-ghost{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.22);color:#fff}
 .btn-ghost:hover{background:rgba(255,255,255,.15)}
+.btn-invite{background:var(--gold);border-color:var(--gold);color:#0B3B36;font-weight:700}
+.btn-invite:hover:not(:disabled){background:#DCBA78;border-color:#DCBA78}
 .btn-danger-ghost{background:transparent;color:var(--danger);border-color:transparent}
 .btn-danger-ghost:hover{background:#FEF2F2;border-color:#FECACA}
 .btn-x{background:transparent;border:0;color:var(--muted);font-size:13px;padding:4px 8px;border-radius:6px}

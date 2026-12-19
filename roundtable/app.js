@@ -201,20 +201,53 @@
     state.lastKeys.header = '';
     state.lastKeys.list = '';
   }
+  function appBaseUrl() {
+    return location.origin + location.pathname.replace(/index\.html$/, '');
+  }
+  // 초대 코드는 해시(#code=...)로 넣어 서버 요청 로그에 남지 않게 한다.
+  function codeHash(code) {
+    return '#code=' + encodeURIComponent(code);
+  }
   function shareUrl(includeCode, includeRoom = true) {
-    const base = location.origin + location.pathname.replace(/index\.html$/, '');
-    const url = new URL(base);
+    const url = new URL(appBaseUrl());
     if (includeRoom && state.agendaId) url.searchParams.set('room', state.agendaId);
-    if (includeCode && state.code) url.searchParams.set('code', state.code);
+    if (includeCode && state.code) url.hash = codeHash(state.code).slice(1);
     return url.toString();
+  }
+  function inviteUrl() {
+    return appBaseUrl() + (state.code ? codeHash(state.code) : '');
   }
   function updateUrl() {
     try {
       const url = new URL(location.href);
       url.search = '';
+      url.hash = '';
       if (state.agendaId) url.searchParams.set('room', state.agendaId);
-      if (state.code) url.searchParams.set('code', state.code);
+      if (state.code) url.hash = codeHash(state.code).slice(1);
       history.replaceState(null, '', url.toString());
+    } catch (e) { /* ignore */ }
+  }
+  // 초대 코드는 해시(#code=...)를 우선 읽고, 쿼리스트링(?code=...)도 지원한다.
+  function readUrlCode() {
+    const rawHash = String(location.hash || '').replace(/^#/, '').replace(/^\?/, '');
+    if (rawHash) {
+      try {
+        const hc = new URLSearchParams(rawHash).get('code');
+        if (hc && hc.trim()) return hc.trim();
+      } catch (e) { /* ignore */ }
+    }
+    try {
+      const qc = new URLSearchParams(location.search).get('code');
+      if (qc && qc.trim()) return qc.trim();
+    } catch (e) { /* ignore */ }
+    return null;
+  }
+  function clearUrlCode() {
+    try {
+      const u = new URL(location.href);
+      u.searchParams.delete('code');
+      if (String(location.hash || '').indexOf('code=') >= 0) u.hash = '';
+      history.replaceState(null, '', u.toString());
     } catch (e) { /* ignore */ }
   }
 
@@ -1568,6 +1601,11 @@
     const ok = await copyText($('share-url').value);
     toast(ok ? '공유 링크를 복사했습니다' : '복사에 실패했습니다. 링크를 직접 선택해 복사하세요', ok ? 'ok' : 'error');
   }
+  async function copyInviteLink() {
+    if (!state.code) { toast('초대 링크를 만들 수 없습니다', 'error'); return; }
+    const ok = await copyText(inviteUrl());
+    toast(ok ? '초대 링크를 복사했습니다.' : '복사에 실패했습니다. 링크를 직접 선택해 복사하세요', ok ? 'ok' : 'error');
+  }
 
   function openPasscodeModal() {
     $('current-passcode').value = '';
@@ -1694,6 +1732,7 @@
       toast('서버에서 최신 상태를 불러왔습니다', 'ok');
     });
     $('share-btn').addEventListener('click', openShareModal);
+    $('invite-copy-btn').addEventListener('click', copyInviteLink);
     $('change-passcode-btn').addEventListener('click', openPasscodeModal);
 
     // Left filters
@@ -1834,8 +1873,7 @@
     cacheEls();
     bindEvents();
 
-    const params = new URLSearchParams(location.search);
-    const urlCode = params.get('code');
+    const urlCode = readUrlCode();
     if (urlCode) {
       setGateLoading(true);
       try {
@@ -1844,18 +1882,15 @@
           await unlock(urlCode);
           return;
         }
-        showGateError('링크의 비밀번호가 올바르지 않습니다. 비밀번호를 직접 입력해 주세요.');
+        showGateError('초대 링크의 접근 코드가 올바르지 않습니다.');
         // 잘못된 코드를 주소에서 제거
-        try {
-          const u = new URL(location.href);
-          u.searchParams.delete('code');
-          history.replaceState(null, '', u.toString());
-        } catch (e) { /* ignore */ }
+        clearUrlCode();
       } catch (err) {
         showGateError('서버 연결에 실패했습니다. 비밀번호를 입력해 다시 시도해 주세요.');
       } finally {
         setGateLoading(false);
       }
+      setTimeout(() => { try { els.passcodeInput.focus(); } catch (e) { /* ignore */ } }, 50);
       return;
     }
 
