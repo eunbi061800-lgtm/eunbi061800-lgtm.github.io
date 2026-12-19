@@ -47,6 +47,7 @@
     detailsOpen: false,
     mobileTab: 'agendas',
     shareIncludeCode: true,
+    roundSynced: { agendaId: null, round: null },
     lastKeys: { list: '', header: '', messages: '' },
   };
 
@@ -478,6 +479,17 @@
   function renderAgendaHeader() {
     const agenda = currentAgenda();
     if (!agenda) return;
+
+    // 입력란의 "차수"를 현재 안건 차수와 동기화 (사용자가 직접 바꾼 값은 덮지 않음)
+    const rn = Number(agenda.round_num) || 1;
+    if (state.roundSynced.agendaId !== agenda.id) {
+      els.msgRound.value = String(rn);
+      state.roundSynced = { agendaId: agenda.id, round: rn };
+    } else if (state.roundSynced.round !== rn) {
+      if (String(els.msgRound.value) === String(state.roundSynced.round)) els.msgRound.value = String(rn);
+      state.roundSynced.round = rn;
+    }
+
     const key = JSON.stringify(agenda);
     if (key === state.lastKeys.header) return;
     state.lastKeys.header = key;
@@ -1580,7 +1592,9 @@
       closeModal('passcode-modal');
       toast('비밀번호가 변경되었습니다', 'ok');
     } catch (e) {
-      fail('변경 실패: ' + (e && e.message ? e.message : '오류'));
+      const m = String(e && e.message ? e.message : '');
+      if (/invalid passcode/i.test(m)) fail('현재 비밀번호가 올바르지 않습니다.');
+      else fail('변경 실패: ' + (m || '오류'));
     } finally {
       els.passcodeChangeSubmit.disabled = false;
     }
