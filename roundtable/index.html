@@ -171,7 +171,7 @@
           </select>
         </div>
         <div class="toolbar-actions">
-          <button id="brief-copy-btn" type="button" class="btn btn-outline btn-sm" data-testid="brief-copy-btn">AI 전달용 브리프 복사</button>
+          <button id="brief-copy-btn" type="button" class="btn btn-outline btn-sm" data-testid="brief-copy-btn"><span class="hide-mobile">AI 전달용 브리프 복사</span><span class="show-mobile">브리프 복사</span></button>
         </div>
       </div>
 
@@ -183,7 +183,19 @@
         </div>
       </div>
 
+      <!-- 모바일 전용: 접힌 상태의 한 줄 작성 바 -->
+      <div id="composer-bar" class="composer-bar">
+        <button id="composer-open-btn" type="button" class="composer-open-btn" data-testid="composer-open-btn" aria-controls="message-form" aria-expanded="false">
+          <span class="composer-open-icon" aria-hidden="true">✏️</span>
+          <span>의견 작성하기</span>
+        </button>
+      </div>
+
       <form id="message-form" class="composer" novalidate>
+        <div class="composer-mobile-head">
+          <span class="composer-mobile-title"><span aria-hidden="true">✏️</span> 의견 작성</span>
+          <button id="composer-close-btn" type="button" class="btn-x composer-close-btn" data-testid="composer-close-btn" aria-label="입력창 접기">접기 ▾</button>
+        </div>
         <div id="reply-indicator" class="reply-indicator" hidden>
           <span class="reply-indicator-text" id="reply-indicator-text"></span>
           <button id="reply-cancel-btn" type="button" class="btn-x" aria-label="답변 대상 취소">✕ 취소</button>

@@ -336,6 +336,18 @@ a{color:var(--brand-2)}
 .composer-footer{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .hint{font-size:11.5px;color:var(--muted);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
+/* ---------- Mobile-only: collapsed composer bar & sheet header (desktop: hidden) ---------- */
+.composer-bar{display:none}
+.composer-open-btn{
+  display:flex;align-items:center;justify-content:center;gap:8px;width:100%;
+  background:var(--brand);color:#fff;border:0;border-radius:10px;padding:12px 14px;
+  font-size:14px;font-weight:800;letter-spacing:-.1px;box-shadow:0 6px 18px rgba(11,59,54,.22);
+}
+.composer-open-btn:active{background:var(--brand-2)}
+.composer-open-btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.composer-open-icon{font-size:15px;line-height:1}
+.composer-mobile-head{display:none}
+
 /* ---------- Right panel ---------- */
 .card{
   margin:10px 12px 0;background:#fff;border:1px solid var(--border);border-radius:var(--radius);
@@ -456,31 +468,66 @@ a{color:var(--brand-2)}
   body.mobile-tab-room .mobile-tab[data-tab="room"],
   body.mobile-tab-result .mobile-tab[data-tab="result"]{color:var(--brand);background:var(--brand-tint)}
 
-  .agenda-header{padding:12px 14px 9px}
-  .agenda-header h1{font-size:17px}
-  .agenda-actions{flex-direction:column;align-items:stretch}
-  .agenda-actions .btn{padding:6px 8px;font-size:11.5px}
-  .thread-toolbar{padding:7px 14px}
-  .messages-scroll{padding:12px 12px 8px}
-  .composer{padding:9px 12px 10px}
+  /* --- 토론방: 패널 전체가 하나의 스크롤 컨테이너가 되어 상단 메타/필터도 함께 스크롤된다 --- */
+  body.mobile-tab-room #panel-room{overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column}
+  #panel-room > *{flex:0 0 auto}
+  #panel-room > .room-empty{flex:1 0 auto}
+  .messages-scroll{flex:0 0 auto;overflow:visible;overscroll-behavior:auto;padding:10px 12px 12px}
+
+  .agenda-header{padding:10px 12px 8px}
+  .agenda-title-row{gap:8px}
+  .agenda-header h1{font-size:16.5px;line-height:1.32}
+  .agenda-badges{gap:5px;margin-bottom:4px}
+  .agenda-actions{flex-direction:column;align-items:stretch;gap:4px}
+  .agenda-actions .btn{padding:5px 8px;font-size:11px}
+  .agenda-purpose{margin-top:4px;font-size:12.5px;line-height:1.5;max-height:none;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+  .agenda-purpose.can-expand{cursor:pointer}
+  .agenda-purpose.can-expand::after{content:" … 더보기";color:var(--muted);font-weight:700}
+  .agenda-purpose.expanded{display:block;-webkit-line-clamp:unset;overflow:visible}
+  .agenda-purpose.expanded::after{content:none}
+  .agenda-details{margin-top:6px}
+  .agenda-details summary{padding:6px 10px;font-size:12px}
+
+  /* --- 필터·브리프 복사: 한 줄 컴팩트 바 --- */
+  .thread-toolbar{padding:6px 12px;gap:6px;flex-wrap:nowrap;justify-content:space-between}
+  .filter-inline{width:auto;flex:1 1 auto;min-width:0;gap:5px;flex-wrap:nowrap}
+  .filter-inline label{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+  .filter-inline select{flex:1 1 0;min-width:0;width:auto;padding:5px 6px;font-size:12.5px}
+  .toolbar-actions{width:auto;flex:0 0 auto}
+  .toolbar-actions .btn{flex:none;padding:6px 9px;font-size:12px}
+
+  /* --- 하단 의견 작성: 기본 접힘(한 줄 바), 탭하면 펼쳐짐 --- */
+  .composer-bar{
+    display:block;position:sticky;bottom:0;z-index:15;
+    padding:8px 12px;
+    background:linear-gradient(to top,rgba(248,250,252,.98) 72%,rgba(248,250,252,0));
+  }
+  #message-form{display:none}
+  body.composer-open #message-form{
+    display:flex;position:sticky;bottom:0;z-index:16;max-height:80dvh;overflow-y:auto;
+    padding:8px 12px 10px;
+  }
+  body.composer-open .composer-bar{display:none}
+  .composer-mobile-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:-1px}
+  .composer-mobile-title{font-size:12.5px;font-weight:800;color:var(--brand)}
+  .composer-close-btn{font-size:12px;font-weight:700;border:1px solid var(--border);background:#F8FAFC;padding:3px 9px;border-radius:999px;color:var(--text-2)}
+
   .composer-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 66px;gap:6px}
   .composer select,.composer input[type="number"],.composer textarea,.composer textarea,.card textarea,
   .field input,.field select,.field textarea,#agenda-search,#category-filter,
   #ref-label-input,#ref-value-input,#ref-note-input,#ref-type{font-size:16px}
   .composer textarea{min-height:54px}
+  .composer-footer{justify-content:stretch}
+  .composer-footer #submit-message-btn{flex:1;padding-top:11px;padding-bottom:11px;font-size:14.5px}
   .hint{display:none}
   .roles-grid{grid-template-columns:1fr}
   .card{margin:10px 10px 0}
-  .toast-container{bottom:70px}
+  .toast-container{bottom:124px}
   .modal-body{padding:12px 14px}
   .modal-head{padding:12px 14px}
   .modal-foot{padding:10px 14px}
   .form-row{flex-direction:column;gap:10px}
   .field-narrow{max-width:none}
-  .filter-inline{width:100%}
-  .filter-inline select{flex:1;min-width:0}
-  .toolbar-actions{width:100%}
-  .toolbar-actions .btn{flex:1}
 }
 
 @media (max-width:420px){

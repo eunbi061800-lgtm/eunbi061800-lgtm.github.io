@@ -46,6 +46,7 @@
     lastMsgCount: 0,
     seq: 0,
     detailsOpen: false,
+    composerOpen: false,
     mobileTab: 'agendas',
     shareIncludeCode: true,
     roundSynced: { agendaId: null, round: null },
@@ -341,6 +342,7 @@
     state.draft.consensus = false;
     state.draft.issues = false;
     state.scrollBottom = true;
+    if (state.composerOpen) setComposerOpen(false);
     try {
       if (nextId) sessionStorage.setItem('rt_room', nextId);
       else sessionStorage.removeItem('rt_room');
@@ -381,7 +383,7 @@
       }
       markSync(true);
       renderAll();
-      if (state.scrollBottom) { scrollToBottom(); state.scrollBottom = false; }
+      if (state.scrollBottom && scrollToBottom()) state.scrollBottom = false;
     } catch (err) {
       markSync(false, err && err.message ? err.message : '연결 오류');
     } finally {
@@ -410,13 +412,35 @@
       toast('토론 기록을 불러오지 못했습니다: ' + (err.message || '오류'), 'error');
     }
     renderAll();
-    if (state.scrollBottom) { scrollToBottom(); state.scrollBottom = false; }
+    if (state.scrollBottom && scrollToBottom()) state.scrollBottom = false;
     if (isMobile()) setMobileTab('room');
   }
 
+  // 모바일에서는 토론방 패널 전체가 스크롤 컨테이너(상단 메타·필터도 함께 스크롤), 데스크톱은 메시지 영역만 스크롤.
+  function activeScroller() {
+    if (isMobile() && els.panelRoom) return els.panelRoom;
+    return els.messagesScroll || null;
+  }
   function scrollToBottom() {
-    if (!els.messagesScroll) return;
-    els.messagesScroll.scrollTop = els.messagesScroll.scrollHeight;
+    const el = activeScroller();
+    if (!el) return false;
+    // 숨겨진 패널(다른 모바일 탭)에서는 스크롤할 수 없으므로 false를 반환해 요청을 보류한다.
+    if (el.offsetParent === null) return false;
+    el.scrollTop = el.scrollHeight;
+    return true;
+  }
+
+  // 모바일 작성 폼 접기/펼치기 (데스크톱에서는 CSS 미디어 쿼리 밖이라 영향 없음)
+  function setComposerOpen(open, opts) {
+    const next = !!open;
+    const changed = state.composerOpen !== next;
+    state.composerOpen = next;
+    document.body.classList.toggle('composer-open', next);
+    if (els.composerOpenBtn) els.composerOpenBtn.setAttribute('aria-expanded', next ? 'true' : 'false');
+    if (next && opts && opts.scrollBottom) scrollToBottom();
+    if (next && opts && opts.focus && changed) {
+      setTimeout(() => { try { els.messageContent.focus({ preventScroll: true }); } catch (e) { els.messageContent.focus(); } }, 40);
+    }
   }
 
   /* ============================== Render: agenda list ============================== */
@@ -476,6 +500,8 @@
     $('thread-toolbar').hidden = !has;
     els.messagesScroll.hidden = !has;
     els.messageForm.hidden = !has;
+    if (els.composerBar) els.composerBar.hidden = !has;
+    if (!has && state.composerOpen) setComposerOpen(false);
   }
 
   /* ============================== Render: agenda header ============================== */
@@ -582,6 +608,16 @@
     $('ah-details-summary').textContent = `참고 자료 ${refs.length}개 · AI 역할 배정`;
     const det = $('agenda-details');
     if (det.open !== state.detailsOpen) det.open = state.detailsOpen;
+    refreshPurposeClamp();
+  }
+
+  // 모바일에서 업무 목적이 2줄을 넘으면 접어 두고, 탭하면 펼친다.
+  function refreshPurposeClamp() {
+    const el = $('ah-purpose');
+    if (!el) return;
+    el.classList.remove('expanded', 'can-expand');
+    if (!isMobile()) return;
+    if (el.scrollHeight > el.clientHeight + 2) el.classList.add('can-expand');
   }
 
   /* ============================== Render: thread filters ============================== */
@@ -914,6 +950,7 @@
     if (!m) return;
     state.replyTo = m;
     if (els.msgType.value === '사용자지시') els.msgType.value = '반론';
+    if (isMobile() && !state.composerOpen) setComposerOpen(true);
     renderComposerDynamic();
     els.messageContent.focus();
     els.messageContent.scrollIntoView({ block: 'nearest' });
@@ -966,6 +1003,7 @@
       state.scrollBottom = true;
       await refreshAll();
       scrollToBottom();
+      if (isMobile()) setComposerOpen(false);
       toast('의견을 등록했습니다', 'ok');
     } catch (err) {
       toast('등록 실패: ' + (err && err.message ? err.message : '오류'), 'error');
@@ -1649,6 +1687,8 @@
     state.mobileTab = tab;
     document.body.classList.remove('mobile-tab-agendas', 'mobile-tab-room', 'mobile-tab-result');
     document.body.classList.add('mobile-tab-' + tab);
+    // 탭이 숨겨진 동안 보류된 "최신 발언으로 스크롤" 요청을 이제 실행
+    if (tab === 'room' && state.scrollBottom && scrollToBottom()) state.scrollBottom = false;
   }
 
   function updateStatusChips() {
@@ -1665,6 +1705,7 @@
       'room-empty', 'room-empty-new-btn', 'agenda-header', 'ah-category', 'ah-status', 'ah-round', 'ah-title', 'ah-purpose',
       'agenda-details', 'ah-details-summary', 'ah-refs-count', 'ah-refs', 'ah-roles', 'next-round-btn', 'edit-agenda-btn',
       'thread-toolbar', 'round-filter', 'author-filter', 'brief-copy-btn', 'messages-scroll', 'messages-list', 'messages-empty',
+      'panel-room', 'composer-bar', 'composer-open-btn', 'composer-close-btn',
       'message-form', 'reply-indicator', 'reply-indicator-text', 'reply-cancel-btn', 'msg-author', 'msg-type', 'msg-round',
       'review-panel', 'message-content', 'composer-hint', 'submit-message-btn',
       'participation-round', 'participation-summary', 'final-consensus', 'open-issues', 'save-consensus-btn',
@@ -1785,11 +1826,22 @@
     });
     $('brief-copy-btn').addEventListener('click', copyBrief);
 
-    // Messages area
-    els.messagesScroll.addEventListener('scroll', () => {
-      const el = els.messagesScroll;
+    // Messages area (모바일에서는 panel-room 전체가 스크롤 컨테이너)
+    const onThreadScroll = () => {
+      const el = activeScroller();
+      if (!el) return;
       state.nearBottom = (el.scrollHeight - el.scrollTop - el.clientHeight) < 90;
-    }, { passive: true });
+    };
+    els.messagesScroll.addEventListener('scroll', onThreadScroll, { passive: true });
+    if (els.panelRoom) els.panelRoom.addEventListener('scroll', onThreadScroll, { passive: true });
+
+    // 모바일 의견 작성 바 접기/펼치기
+    if (els.composerOpenBtn) els.composerOpenBtn.addEventListener('click', () => setComposerOpen(true, { focus: true, scrollBottom: true }));
+    if (els.composerCloseBtn) els.composerCloseBtn.addEventListener('click', () => setComposerOpen(false));
+    $('ah-purpose').addEventListener('click', () => {
+      const el = $('ah-purpose');
+      if (el.classList.contains('can-expand')) el.classList.toggle('expanded');
+    });
     els.messagesList.addEventListener('click', (e) => {
       const btn = e.target.closest('[data-reply-id]');
       if (btn) setReply(btn.dataset.replyId);
@@ -1866,6 +1918,9 @@
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'visible' && state.code) refreshAll();
     });
+
+    // 화면 폭 변경 시 업무 목적 접기 상태 재계산
+    window.addEventListener('resize', () => { refreshPurposeClamp(); });
   }
 
   /* ============================== Init ============================== */
