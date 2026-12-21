@@ -8,6 +8,24 @@
 (() => {
   'use strict';
 
+  /* 런타임 오류 수집(검증용 · 화면에는 보이지 않음) */
+  window.__rtErrors = [];
+  window.addEventListener('error', function (e) {
+    try {
+      window.__rtErrors.push({ type: e.type, msg: e.message || (e.target && (e.target.src || e.target.href)) || 'error', line: e.lineno || 0 });
+    } catch (_) { /* ignore */ }
+  }, true);
+  window.addEventListener('unhandledrejection', function (e) {
+    try { window.__rtErrors.push({ type: 'unhandledrejection', msg: String((e.reason && (e.reason.message || e.reason)) || '') }); } catch (_) { /* ignore */ }
+  });
+  (function () {
+    const orig = console.error;
+    console.error = function () {
+      try { window.__rtErrors.push({ type: 'console.error', msg: Array.prototype.map.call(arguments, String).join(' ').slice(0, 300) }); } catch (_) { /* ignore */ }
+      return orig.apply(console, arguments);
+    };
+  })();
+
   /* ============================== Config ============================== */
   const SUPABASE_URL = 'https://uctrnyphgfychzoopahn.supabase.co';
   const SUPABASE_KEY = 'sb_publishable_iMVLuvA7ijyZMq14Lf-SqQ_bIO-SB_r';
@@ -1964,7 +1982,7 @@
     state.messages.forEach((m) => { if (Object.prototype.hasOwnProperty.call(LEGACY_COLOR, m.author) && !legacyNames.includes(m.author)) legacyNames.push(m.author); });
 
     openSheet('참여자 관리', (body) => {
-      body.appendChild(h('p', 'sheet-desc', '이름·역할·색상을 바꾸면 앞으로의 발언과 참여자 필터에 반영돼요. 색상은 참여자마다 겹치지 않게 배정되며, 다른 색을 고르면 기존 참여자와 서로 바뀌어요.'));
+      body.appendChild(h('p', 'sheet-desc', '역할·색상을 바꾸면 기존 발언과 참여자 필터에 바로 반영돼요. 참여자 이름을 바꾸면 앞으로의 발언부터 새 이름으로 기록돼요. 색상은 참여자마다 겹치지 않게 배정되며, 다른 색을 고르면 기존 참여자와 서로 바뀌어요.'));
       const inv = h('div', 'share-section');
       inv.appendChild(h('h3', '', '전용 초대 링크 만들기'));
       const irow = h('div', 'invite-row');

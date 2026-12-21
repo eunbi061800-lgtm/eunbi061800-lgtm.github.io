@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<title>roundtable viewport harness (임시 검증용)</title>
+<style>
+html,body{margin:0;padding:0;background:#1f2328;overflow:hidden}
+#f{border:0;display:block;background:#fff;position:absolute;left:0;top:0}
+#meta{position:fixed;right:8px;top:8px;color:#fff;font:12px/1.4 ui-monospace,monospace;background:rgba(0,0,0,.5);padding:4px 8px;border-radius:8px}
+</style>
+</head>
+<body>
+<iframe id="f" title="roundtable preview"></iframe>
+<div id="meta"></div>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var w = Number(q.get('w') || 390), h = Number(q.get('h') || 844);
+  var f = document.getElementById('f');
+  f.style.width = w + 'px'; f.style.height = h + 'px';
+  f.src = q.get('src') || './index.html#code=round2026';
+  document.getElementById('meta').textContent = w + 'x' + h;
+})();
+</script>
+</body>
+</html>
