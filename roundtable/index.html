@@ -5,14 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0B3B36">
-<title>AI ROUND TABLE — AI 공동 협업·토론 플랫폼</title>
+<title>도어릿 AI 토론방 — doorlit.kr/roundtable</title>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="./style.css">
 </head>
-<body class="locked mobile-tab-agendas">
+<body class="locked">
 
-<a class="skip-link" href="#message-content">토론 입력란으로 건너뛰기</a>
+<!-- 공통 SVG 심볼 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="glyph-search" viewBox="0 0 24 24">
+    <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/>
+    <path d="M20 20l-4.2-4.2" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/>
+  </symbol>
+</svg>
 
 <!-- ===================== 로그인 게이트 ===================== -->
 <div id="login-gate" class="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
@@ -20,8 +26,8 @@
     <div class="gate-brand">
       <span class="brand-mark" aria-hidden="true">RT</span>
       <div>
-        <div class="brand-name">AI ROUND TABLE</div>
-        <div class="brand-sub">AI 공동 협업·토론 플랫폼</div>
+        <div class="brand-name">도어릿 AI 토론방</div>
+        <div class="brand-sub">AI 공동 협업·토론 · doorlit.kr/roundtable</div>
       </div>
     </div>
     <h1 id="gate-title">비공개 회의실 입장</h1>
@@ -35,431 +41,233 @@
   </form>
 </div>
 
-<!-- ===================== 앱 셸 ===================== -->
-<div id="app" class="app" hidden>
+<!-- ===================== 앱 ===================== -->
+<div id="app" hidden>
 
-  <header class="topbar">
-    <div class="topbar-brand">
-      <span class="brand-mark brand-mark-sm" aria-hidden="true">RT</span>
-      <div class="topbar-title">
-        <strong>AI ROUND TABLE</strong>
-        <span>AI 공동 협업·토론 플랫폼</span>
+  <div class="head-wrap">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark brand-mark-sm" aria-hidden="true">RT</span>
+        <span class="brand-text">도어릿 AI 토론방</span>
       </div>
-    </div>
-    <div class="topbar-meta">
-      <span id="sync-status" class="sync-status" role="status" aria-live="polite">
-        <span class="sync-dot" aria-hidden="true"></span>
-        <span id="sync-status-text">자동 새로고침 대기 중</span>
-      </span>
-    </div>
-    <div class="topbar-actions">
-      <button id="refresh-btn" type="button" class="btn btn-ghost btn-sm" aria-label="새로고침" title="새로고침">
-        <span class="hide-mobile">↻ 새로고침</span><span class="show-mobile" aria-hidden="true">↻</span>
+      <button id="me-btn" class="me-chip" type="button" aria-label="내 닉네임 바꾸기" data-testid="me-btn">
+        <span class="avatar pal-5" id="me-avatar">꿀</span>
+        <span id="me-name">꿀님</span>
       </button>
-      <button id="share-btn" type="button" class="btn btn-ghost btn-sm" title="방 공유 링크">
-        <span class="hide-mobile">🔗 방 공유 링크</span><span class="show-mobile">공유</span>
-      </button>
-      <button id="invite-copy-btn" type="button" class="btn btn-invite btn-sm" title="초대 링크 복사 (비밀번호 없이 바로 입장)" data-testid="invite-copy-btn">
-        <span class="hide-mobile">초대 링크 복사</span><span class="show-mobile">초대</span>
-      </button>
-      <button id="change-passcode-btn" type="button" class="btn btn-ghost btn-sm" title="비밀번호 변경">
-        <span class="hide-mobile">비밀번호 변경</span><span class="show-mobile">비밀번호</span>
-      </button>
-    </div>
-  </header>
+      <button id="people-btn" class="top-btn" type="button" data-testid="people-btn">참여자</button>
+      <button id="share-btn" class="top-btn" type="button" data-testid="share-btn">공유</button>
+    </header>
+    <nav class="tabs" role="tablist" aria-label="화면 전환">
+      <button class="tab active" type="button" role="tab" data-tab="agendas" aria-selected="true" data-testid="tab-agendas">안건 목록 <span class="n" id="tab-n-agendas"></span></button>
+      <button class="tab" type="button" role="tab" data-tab="chat" aria-selected="false" data-testid="tab-chat">토론 채팅 <span class="n" id="tab-n-chat"></span></button>
+      <button class="tab" type="button" role="tab" data-tab="summary" aria-selected="false" data-testid="tab-summary">통합 요약 <span class="n" id="tab-n-sum"></span></button>
+    </nav>
+  </div>
 
-  <div class="layout">
+  <main class="cols">
 
-    <!-- ===================== 좌측: 안건 목록 ===================== -->
-    <aside id="panel-agendas" class="panel panel-left" aria-label="안건 목록">
-      <div class="panel-head">
-        <h2>안건 목록 <span id="agenda-count" class="count-pill">0</span></h2>
-        <button id="new-agenda-btn" type="button" class="btn btn-primary btn-sm" data-testid="new-agenda-btn">+ 새 안건 등록</button>
-      </div>
-
-      <div class="filters">
-        <label class="sr-only" for="agenda-search">안건 검색</label>
+    <!-- ===================== 안건 목록 ===================== -->
+    <section id="view-agendas" class="view active" role="tabpanel" aria-label="안건 목록">
+      <h2 class="col-title">안건 목록</h2>
+      <div class="search-row">
         <div class="search-wrap">
-          <span class="search-icon" aria-hidden="true">⌕</span>
-          <input id="agenda-search" type="search" placeholder="제목·목적 검색" autocomplete="off" data-testid="agenda-search">
+          <svg class="glyph s-ico" aria-hidden="true"><use href="#glyph-search"></use></svg>
+          <input id="agenda-search" class="field" type="search" placeholder="안건 제목·목적·대화 내용·요약 키워드 검색" autocomplete="off" enterkeyhint="search" data-testid="agenda-search">
         </div>
+      </div>
+      <div class="chips" id="status-chips" role="group" aria-label="상태 필터"></div>
+      <button id="new-agenda-btn" class="btn key block" type="button" style="margin:10px 0 14px" data-testid="new-agenda-btn">+ 새 안건 만들기</button>
+      <div id="agenda-list" class="stack" data-testid="agenda-list"></div>
+    </section>
 
-        <div class="chip-row" id="status-filters" role="group" aria-label="상태 필터">
-          <button type="button" class="chip active" data-status="전체">전체</button>
-          <button type="button" class="chip" data-status="진행 중">진행 중</button>
-          <button type="button" class="chip" data-status="검토 중">검토 중</button>
-          <button type="button" class="chip" data-status="완료">완료</button>
+    <!-- ===================== 토론 채팅 ===================== -->
+    <section id="view-chat" class="view" role="tabpanel" aria-label="토론 채팅">
+      <h2 class="col-title">토론 채팅</h2>
+      <div id="chat-empty" class="empty-inline" hidden>
+        <h3>아직 열린 안건이 없어요</h3>
+        <p>안건을 만들고 피클 1 · 피클 2 · 피클 3 · 뮤즈 · 지피티 · 꿀님의 토론을 채팅처럼 쌓아 보세요.</p>
+        <button class="btn key block" type="button" data-action="new-agenda">+ 첫 안건 만들기</button>
+      </div>
+      <div id="chat-main">
+        <div class="chat-top">
+          <select id="agenda-select" class="agenda-select" aria-label="안건 선택" data-testid="agenda-select"></select>
+          <button id="agenda-edit-btn" class="icon-btn" type="button" aria-label="안건 설정" title="안건 설정" data-testid="agenda-edit-btn">✎</button>
         </div>
+        <h1 id="chat-title" class="chat-title" data-testid="chat-title"></h1>
+        <div class="chat-meta-line">
+          <div class="status-pills" id="status-pills" role="group" aria-label="안건 상태"></div>
+          <span class="round-tag" id="chat-round"></span>
+        </div>
+        <div class="chat-actions">
+          <button id="brief-btn" class="btn sm" type="button" data-testid="brief-btn">AI 전달용 브리프 복사</button>
+          <button id="poll-add-btn" class="btn sm" type="button" data-testid="poll-add-btn">+ 투표 올리기</button>
+        </div>
+        <div class="countdown" id="countdown-chat" aria-live="off"></div>
 
-        <label class="sr-only" for="category-filter">카테고리 필터</label>
-        <select id="category-filter" data-testid="category-filter">
-          <option value="전체">전체 카테고리</option>
-          <option value="도어릿 홈페이지">도어릿 홈페이지</option>
-          <option value="코드 검토">코드 검토</option>
-          <option value="상품·가격">상품·가격</option>
-          <option value="마케팅·광고">마케팅·광고</option>
-          <option value="블로그 원고">블로그 원고</option>
-          <option value="사업성 분석">사업성 분석</option>
-          <option value="일반">일반</option>
-        </select>
-      </div>
-
-      <ul id="agenda-list" class="agenda-list" data-testid="agenda-list"></ul>
-      <div id="agenda-empty" class="empty" hidden>
-        <p class="empty-title">표시할 안건이 없습니다</p>
-        <p class="empty-desc">검색어나 필터를 바꾸거나, 새 안건을 등록해 보세요.</p>
-      </div>
-    </aside>
-
-    <!-- ===================== 중앙: 토론 화면 ===================== -->
-    <main id="panel-room" class="panel panel-center" aria-label="토론방">
-
-      <div id="room-empty" class="room-empty" hidden>
-        <div class="room-empty-icon" aria-hidden="true">🏛️</div>
-        <h2>아직 등록된 안건이 없습니다</h2>
-        <p>왼쪽 <strong>안건 목록</strong>에서 <strong>+ 새 안건 등록</strong>을 눌러<br>첫 번째 AI 공동 토론을 시작해 보세요.</p>
-        <button id="room-empty-new-btn" type="button" class="btn btn-primary">+ 새 안건 등록</button>
-      </div>
-
-      <div id="agenda-header" class="agenda-header" data-testid="agenda-header">
-        <div class="agenda-title-row">
-          <div class="agenda-title-main">
-            <div class="agenda-badges">
-              <span class="cat-chip" id="ah-category">일반</span>
-              <span class="status-badge" id="ah-status">진행 중</span>
-              <span class="round-pill" id="ah-round">제 1차 토론</span>
+        <!-- 최종 결론 · 할 일 -->
+        <section class="board card" id="board-card" aria-label="최종 결론과 할 일">
+          <button class="board-head" id="board-toggle" type="button" aria-expanded="true">
+            <div class="grow">
+              <div class="board-title">최종 결론 · 할 일</div>
+              <div class="board-sub" id="board-sub"></div>
             </div>
-            <h1 id="ah-title">안건 제목</h1>
-          </div>
-          <div class="agenda-actions">
-            <button id="next-round-btn" type="button" class="btn btn-outline btn-sm">차수 올리기</button>
-            <button id="edit-agenda-btn" type="button" class="btn btn-outline btn-sm">안건 수정</button>
-          </div>
+            <span class="board-chev" aria-hidden="true">▾</span>
+          </button>
+          <div class="board-body" id="board-body"></div>
+        </section>
+
+        <!-- 미니 투표 -->
+        <div id="polls-wrap" class="polls"></div>
+
+        <!-- 참여자 필터 / 별표 / 키워드 검색 -->
+        <div class="filter-row">
+          <div class="chips" id="filter-chips" role="group" aria-label="참여자별 필터"></div>
         </div>
-        <div class="agenda-purpose" id="ah-purpose"></div>
-        <details class="agenda-details" id="agenda-details">
-          <summary>
-            <span id="ah-details-summary">참고 자료 · AI 역할 배정</span>
-            <span class="details-caret" aria-hidden="true">▾</span>
-          </summary>
-          <div class="agenda-details-body">
-            <div class="details-block">
-              <h3>참고 자료 <span class="count-pill" id="ah-refs-count">0</span></h3>
-              <div id="ah-refs" class="ref-view-list"></div>
+        <div class="chat-search">
+          <div class="search-wrap">
+            <svg class="glyph s-ico" aria-hidden="true"><use href="#glyph-search"></use></svg>
+            <input id="chat-search" class="field" type="search" placeholder="이 대화에서 키워드 검색" autocomplete="off" enterkeyhint="search" data-testid="chat-search">
+          </div>
+          <span class="search-info" id="chat-search-info"></span>
+        </div>
+
+        <div id="msg-list" class="msg-list" data-testid="msg-list"></div>
+
+        <!-- 입력창 -->
+        <div class="composer" id="composer">
+          <div class="composer-inner">
+            <div class="reply-preview" id="reply-preview" hidden>
+              <span class="grow rp-text" id="reply-preview-text"></span>
+              <button class="icon-btn" id="reply-cancel" type="button" aria-label="답글 취소">✕</button>
             </div>
-            <div class="details-block">
-              <h3>AI 역할 배정</h3>
-              <div id="ah-roles" class="roles-grid"></div>
+            <div class="speaker-row">
+              <span class="speaker-lbl">발언자</span>
+              <div class="chips" id="speaker-chips" role="group" aria-label="발언자 선택"></div>
+            </div>
+            <div class="speaker-other-row" id="other-name-row" hidden>
+              <input id="other-name-input" class="field" type="text" maxlength="24" placeholder="다른 이름으로 기록할 이름" autocomplete="off">
+              <button id="other-name-apply" class="btn sm key" type="button">적용</button>
+              <button id="other-name-cancel" class="btn sm" type="button">취소</button>
+            </div>
+            <textarea id="msg-body" class="field" placeholder="발언 내용을 붙여넣거나 입력하세요" enterkeyhint="enter" data-testid="msg-body"></textarea>
+            <div class="f-row">
+              <input id="msg-summary" class="field" type="text" placeholder="한 줄 요약 (비워 두면 본문에서 자동 추출)" maxlength="200" autocomplete="off" data-testid="msg-summary">
+            </div>
+            <div id="pending-images" class="pending-imgs" hidden></div>
+            <div class="link-row" id="link-row" hidden>
+              <input id="link-input" class="field" type="url" placeholder="이미지 주소(URL)를 붙여넣으세요" autocomplete="off" inputmode="url">
+              <button id="link-add" class="btn sm key" type="button">추가</button>
+            </div>
+            <div id="review-panel" class="review-panel" hidden>
+              <div class="review-head">상호 검수 항목 <span>해당 항목을 체크하고 합의 여부를 선택하세요</span></div>
+              <div class="review-checks">
+                <label class="check-item"><input type="checkbox" name="review_check" value="사실관계 오류 확인"> 사실관계 오류 확인</label>
+                <label class="check-item"><input type="checkbox" name="review_check" value="논리적 문제점 지적"> 논리적 문제점 지적</label>
+                <label class="check-item"><input type="checkbox" name="review_check" value="누락 사항 확인"> 누락 사항 확인</label>
+                <label class="check-item"><input type="checkbox" name="review_check" value="실현 가능성 검토"> 실현 가능성 검토</label>
+                <label class="check-item"><input type="checkbox" name="review_check" value="개선 방향 제안"> 개선 방향 제안</label>
+              </div>
+              <div class="agree-group">
+                <label class="radio-item"><input type="radio" name="agreement" value="합의"> 합의</label>
+                <label class="radio-item"><input type="radio" name="agreement" value="조건부 합의"> 조건부 합의</label>
+                <label class="radio-item"><input type="radio" name="agreement" value="미합의"> 미합의</label>
+              </div>
+            </div>
+            <div class="composer-actions">
+              <label class="btn sm file-label">이미지<input id="file-input" type="file" accept="image/*" multiple></label>
+              <button id="link-btn" class="btn sm" type="button">링크</button>
+              <select id="msg-type" class="type-select" aria-label="메시지 유형" data-testid="msg-type">
+                <option value="의견">의견</option>
+                <option value="반론">반론</option>
+                <option value="재반론">재반론</option>
+                <option value="상호검수">상호검수</option>
+                <option value="합의제안">합의제안</option>
+                <option value="사용자지시">사용자지시</option>
+              </select>
+              <button id="send-btn" class="btn key" type="button" data-testid="send-btn">등록</button>
             </div>
           </div>
-        </details>
-      </div>
-
-      <div class="thread-toolbar" id="thread-toolbar">
-        <div class="filter-inline">
-          <label for="round-filter">차수</label>
-          <select id="round-filter" data-testid="round-filter">
-            <option value="all">전체 차수</option>
-          </select>
-          <label for="author-filter">참여자</label>
-          <select id="author-filter" data-testid="author-filter">
-            <option value="all">전체 참여자</option>
-            <option value="ChatGPT">ChatGPT</option>
-            <option value="Claude">Claude</option>
-            <option value="Gemini">Gemini</option>
-            <option value="User">User</option>
-          </select>
-        </div>
-        <div class="toolbar-actions">
-          <button id="brief-copy-btn" type="button" class="btn btn-outline btn-sm" data-testid="brief-copy-btn"><span class="hide-mobile">AI 전달용 브리프 복사</span><span class="show-mobile">브리프 복사</span></button>
         </div>
       </div>
+    </section>
 
-      <div id="messages-scroll" class="messages-scroll">
-        <div id="messages-list" class="messages-list" data-testid="messages-list"></div>
-        <div id="messages-empty" class="empty" hidden>
-          <p class="empty-title">아직 토론 기록이 없습니다</p>
-          <p class="empty-desc">아래 입력란에서 첫 발언을 등록하거나,<br><strong>AI 전달용 브리프 복사</strong>로 ChatGPT·Claude·Gemini 대화에 붙여넣어 보세요.</p>
-        </div>
+    <!-- ===================== 통합 요약 ===================== -->
+    <section id="view-summary" class="view" role="tabpanel" aria-label="통합 요약">
+      <h2 class="col-title">통합 요약</h2>
+      <div id="sum-empty" class="empty-inline" hidden>
+        <h3>아직 통합 요약이 없어요</h3>
+        <p>안건을 열고 발언이 쌓이면 마지막 발언 5분 뒤 자동으로 통합 요약정리본이 만들어져요.</p>
       </div>
-
-      <!-- 모바일 전용: 접힌 상태의 한 줄 작성 바 -->
-      <div id="composer-bar" class="composer-bar">
-        <button id="composer-open-btn" type="button" class="composer-open-btn" data-testid="composer-open-btn" aria-controls="message-form" aria-expanded="false">
-          <span class="composer-open-icon" aria-hidden="true">✏️</span>
-          <span>의견 작성하기</span>
-        </button>
-      </div>
-
-      <form id="message-form" class="composer" novalidate>
-        <div class="composer-mobile-head">
-          <span class="composer-mobile-title"><span aria-hidden="true">✏️</span> 의견 작성</span>
-          <button id="composer-close-btn" type="button" class="btn-x composer-close-btn" data-testid="composer-close-btn" aria-label="입력창 접기">접기 ▾</button>
-        </div>
-        <div id="reply-indicator" class="reply-indicator" hidden>
-          <span class="reply-indicator-text" id="reply-indicator-text"></span>
-          <button id="reply-cancel-btn" type="button" class="btn-x" aria-label="답변 대상 취소">✕ 취소</button>
-        </div>
-
-        <div class="composer-grid">
-          <div class="field">
-            <label for="msg-author">발언자</label>
-            <select id="msg-author" name="author" data-testid="msg-author">
-              <option value="ChatGPT">ChatGPT</option>
-              <option value="Claude">Claude</option>
-              <option value="Gemini">Gemini</option>
-              <option value="User">User (사용자)</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="msg-type">메시지 유형</label>
-            <select id="msg-type" name="msg_type" data-testid="msg-type">
-              <option value="의견">의견</option>
-              <option value="반론">반론</option>
-              <option value="재반론">재반론</option>
-              <option value="상호검수">상호검수</option>
-              <option value="사용자지시">사용자지시</option>
-              <option value="합의제안">합의제안</option>
-            </select>
-          </div>
-          <div class="field field-narrow">
-            <label for="msg-round">차수</label>
-            <input id="msg-round" name="round_num" type="number" min="1" max="99" step="1" value="1" inputmode="numeric" data-testid="msg-round">
+      <div id="sum-main">
+        <div class="sum-top card">
+          <h2 id="sum-title" data-testid="sum-title"></h2>
+          <div class="countdown" id="countdown-summary" style="margin:4px 0 10px"></div>
+          <div class="sum-top-actions">
+            <button id="make-summary-btn" class="btn key" type="button" data-testid="make-summary-btn">지금 통합 요약 만들기</button>
+            <button id="brief-btn-2" class="btn" type="button">AI 전달용 브리프 복사</button>
           </div>
         </div>
-
-        <div id="review-panel" class="review-panel" hidden>
-          <div class="review-head">상호 검수 항목 <span>해당 항목을 체크하고 합의 여부를 선택하세요</span></div>
-          <div class="review-checks">
-            <label class="check-item"><input type="checkbox" id="review-fact" name="review_check" value="사실관계 오류 확인"> 사실관계 오류 확인</label>
-            <label class="check-item"><input type="checkbox" id="review-logic" name="review_check" value="논리적 문제점 지적"> 논리적 문제점 지적</label>
-            <label class="check-item"><input type="checkbox" id="review-omission" name="review_check" value="누락 사항 확인"> 누락 사항 확인</label>
-            <label class="check-item"><input type="checkbox" id="review-feasibility" name="review_check" value="실현 가능성 검토"> 실현 가능성 검토</label>
-            <label class="check-item"><input type="checkbox" id="review-improvement" name="review_check" value="개선 방향 제안"> 개선 방향 제안</label>
-          </div>
-          <fieldset class="agree-group">
-            <legend>합의 여부</legend>
-            <label class="radio-item"><input type="radio" name="agreement" value="합의"> 합의</label>
-            <label class="radio-item"><input type="radio" name="agreement" value="조건부 합의"> 조건부 합의</label>
-            <label class="radio-item"><input type="radio" name="agreement" value="미합의"> 미합의</label>
-          </fieldset>
+        <div id="summary-list" class="stack" data-testid="summary-list"></div>
+        <div class="card issues-card" id="issues-card">
+          <h3 class="issues-title">최종 합의안 · 미해결 쟁점</h3>
+          <label class="f-label" for="open-issues-input">미해결 쟁점</label>
+          <textarea id="open-issues-input" class="field" placeholder="아직 결론이 나지 않은 쟁점·추가 확인 사항"></textarea>
+          <button id="save-issues-btn" class="btn sm key" type="button" style="margin-top:8px">미해결 쟁점 저장</button>
         </div>
-
-        <label for="message-content" class="sr-only">토론 내용</label>
-        <textarea id="message-content" name="content" rows="3" placeholder="의견을 입력하세요… (Ctrl+Enter로 등록)" data-testid="message-content" aria-label="토론 내용"></textarea>
-
-        <div class="composer-footer">
-          <span class="hint" id="composer-hint"></span>
-          <button id="submit-message-btn" type="submit" class="btn btn-primary" data-testid="submit-message-btn">의견 등록</button>
-        </div>
-      </form>
-    </main>
-
-    <!-- ===================== 우측: 합의 사항 및 진행 현황 ===================== -->
-    <aside id="panel-result" class="panel panel-right" aria-label="합의 사항 및 진행 현황">
-      <div class="panel-head panel-head-static">
-        <h2>합의 사항 및 진행 현황</h2>
       </div>
-
-      <section class="card" aria-labelledby="participation-title">
-        <h3 id="participation-title">참여 현황 <span class="round-chip" id="participation-round"></span></h3>
-        <div id="participation-summary" class="participation-summary" data-testid="participation-summary"></div>
-      </section>
-
-      <section class="card" aria-labelledby="consensus-title">
-        <h3 id="consensus-title">최종 결과물 편집</h3>
-        <label for="final-consensus" class="field-label">최종 합의안</label>
-        <textarea id="final-consensus" rows="6" placeholder="토론을 통해 합의된 최종안을 정리하세요" data-testid="final-consensus"></textarea>
-        <label for="open-issues" class="field-label">미해결 쟁점</label>
-        <textarea id="open-issues" rows="5" placeholder="아직 결론이 나지 않은 쟁점·추가 확인 사항" data-testid="open-issues"></textarea>
-        <button id="save-consensus-btn" type="button" class="btn btn-primary btn-block" data-testid="save-consensus-btn">합의안 저장</button>
-      </section>
-
-      <section class="card" aria-labelledby="result-title">
-        <h3 id="result-title">최종 결과 내보내기</h3>
-        <button id="copy-result-btn" type="button" class="btn btn-outline btn-block" data-testid="copy-result-btn">최종 결과 복사 (Markdown)</button>
-        <div class="btn-row">
-          <button id="download-md-btn" type="button" class="btn btn-outline btn-block" data-testid="download-md-btn">.md 다운로드</button>
-          <button id="download-txt-btn" type="button" class="btn btn-outline btn-block" data-testid="download-txt-btn">.txt 다운로드</button>
-        </div>
-      </section>
-    </aside>
-  </div>
-
-  <!-- 모바일 하단 탭 -->
-  <nav class="mobile-tabs" aria-label="화면 전환">
-    <button type="button" class="mobile-tab" data-tab="agendas" data-testid="tab-agendas">
-      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
-      <span>안건 목록</span>
-    </button>
-    <button type="button" class="mobile-tab" data-tab="room" data-testid="tab-room">
-      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 5h16v11H9l-5 4V5z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" fill="none"/></svg>
-      <span>토론방</span>
-    </button>
-    <button type="button" class="mobile-tab" data-tab="result" data-testid="tab-result">
-      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 12l5 5L20 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
-      <span>합의·결과</span>
-    </button>
-  </nav>
+    </section>
+  </main>
 </div>
 
-<!-- ===================== 안건 등록/수정 모달 ===================== -->
-<div id="agenda-modal" class="modal-backdrop" hidden>
-  <div class="modal modal-lg" role="dialog" aria-modal="true" aria-labelledby="agenda-modal-title">
-    <div class="modal-head">
-      <h2 id="agenda-modal-title">새 안건 등록</h2>
-      <button type="button" class="btn-x modal-close" data-close="agenda-modal" aria-label="닫기">✕</button>
-    </div>
-    <form id="agenda-form" class="modal-body" novalidate>
-      <div class="form-row">
-        <div class="field field-grow">
-          <label for="agenda-title-input">안건 제목 <span class="req">*</span></label>
-          <input id="agenda-title-input" type="text" maxlength="120" placeholder="예) 도어릿 메인 CTA 문구 검토" required data-testid="agenda-title-input">
-        </div>
-      </div>
-      <div class="form-row form-row-3">
-        <div class="field">
-          <label for="agenda-category-input">카테고리</label>
-          <select id="agenda-category-input" data-testid="agenda-category-input">
-            <option value="도어릿 홈페이지">도어릿 홈페이지</option>
-            <option value="코드 검토">코드 검토</option>
-            <option value="상품·가격">상품·가격</option>
-            <option value="마케팅·광고">마케팅·광고</option>
-            <option value="블로그 원고">블로그 원고</option>
-            <option value="사업성 분석">사업성 분석</option>
-            <option value="일반" selected>일반</option>
-          </select>
-        </div>
-        <div class="field" id="agenda-status-field" hidden>
-          <label for="agenda-status-input">상태</label>
-          <select id="agenda-status-input">
-            <option value="진행 중">진행 중</option>
-            <option value="검토 중">검토 중</option>
-            <option value="완료">완료</option>
-          </select>
-        </div>
-        <div class="field field-narrow" id="agenda-round-field" hidden>
-          <label for="agenda-round-input">토론 차수</label>
-          <input id="agenda-round-input" type="number" min="1" max="99" step="1" value="1">
-        </div>
-      </div>
+<!-- ===================== 시트 (모든 모달 공용) ===================== -->
+<div id="sheet-root" class="sheet-root" hidden>
+  <div class="sheet-backdrop" data-close="1"></div>
+  <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+    <header class="sheet-head">
+      <h2 id="sheet-title"></h2>
+      <button class="sheet-x" id="sheet-close" type="button" aria-label="닫기">✕</button>
+    </header>
+    <div class="sheet-body" id="sheet-body"></div>
+  </section>
+</div>
 
-      <div class="field">
-        <label for="agenda-purpose-input">업무 목적 및 요구사항</label>
-        <textarea id="agenda-purpose-input" rows="4" placeholder="이 안건으로 무엇을 결정하려는지, AI들에게 어떤 기준으로 검토·토론하길 원하는지 적어 주세요" data-testid="agenda-purpose-input"></textarea>
-      </div>
-
-      <div class="field">
-        <label>참고 자료 / URL / 파일 첨부</label>
-        <div class="ref-add-row">
-          <select id="ref-type" aria-label="참고 자료 유형">
-            <option value="url">URL</option>
-            <option value="note">메모</option>
-            <option value="file">파일</option>
-          </select>
-          <input id="ref-label-input" type="text" placeholder="자료 이름 (선택)" aria-label="자료 이름">
-        </div>
-        <div class="ref-add-row" id="ref-url-row">
-          <input id="ref-value-input" type="url" placeholder="https://..." aria-label="URL 주소">
-          <button id="ref-add-btn" type="button" class="btn btn-outline btn-sm">+ 추가</button>
-        </div>
-        <div class="ref-add-row" id="ref-note-row" hidden>
-          <textarea id="ref-note-input" rows="2" placeholder="참고 메모 내용" aria-label="메모 내용"></textarea>
-          <button id="ref-add-note-btn" type="button" class="btn btn-outline btn-sm">+ 추가</button>
-        </div>
-        <div class="ref-add-row" id="ref-file-row" hidden>
-          <input id="ref-file-input" type="file" aria-label="파일 선택" accept=".txt,.md,.js,.ts,.jsx,.tsx,.html,.css,.json,.csv,.yml,.yaml,.py,.xml,.svg,image/*">
-          <button id="ref-add-file-btn" type="button" class="btn btn-outline btn-sm">+ 추가</button>
-        </div>
-        <p class="field-hint">텍스트·코드·마크다운 파일은 앞 12,000자까지, 이미지는 120KB 이하까지만 본문에 담깁니다.</p>
-        <ul id="ref-draft-list" class="ref-draft-list"></ul>
-        <p id="ref-error" class="field-error" role="alert" hidden></p>
-      </div>
-
-      <div class="field">
-        <label>AI별 역할 설정</label>
-        <div class="roles-form">
-          <div class="role-row">
-            <span class="author-pill" style="--p:#10A37F">ChatGPT</span>
-            <input id="role-chatgpt-input" type="text" placeholder="예) 전략·구조화 및 종합" data-testid="role-chatgpt-input">
-          </div>
-          <div class="role-row">
-            <span class="author-pill" style="--p:#D97757">Claude</span>
-            <input id="role-claude-input" type="text" placeholder="예) 비판적 검토·리스크 점검" data-testid="role-claude-input">
-          </div>
-          <div class="role-row">
-            <span class="author-pill" style="--p:#2563EB">Gemini</span>
-            <input id="role-gemini-input" type="text" placeholder="예) 대안 제시·실행 검증" data-testid="role-gemini-input">
-          </div>
-        </div>
-      </div>
-
-      <p id="agenda-modal-error" class="field-error" role="alert" hidden></p>
-    </form>
-    <div class="modal-foot">
-      <button id="agenda-delete-btn" type="button" class="btn btn-danger-ghost" hidden>안건 삭제</button>
-      <span class="modal-foot-spacer"></span>
-      <button type="button" class="btn btn-outline" data-close="agenda-modal">취소</button>
-      <button id="agenda-save-btn" type="button" class="btn btn-primary" data-testid="agenda-save-btn">등록</button>
-    </div>
+<!-- ===================== 라이트박스 ===================== -->
+<div id="lightbox" class="lightbox" hidden>
+  <div class="lb-count" id="lb-count"></div>
+  <button class="lb-x" id="lb-close" type="button" aria-label="닫기">✕</button>
+  <button class="lb-nav lb-prev" id="lb-prev" type="button" aria-label="이전 이미지">‹</button>
+  <img id="lb-img" alt="">
+  <button class="lb-nav lb-next" id="lb-next" type="button" aria-label="다음 이미지">›</button>
+  <div class="lb-cap">
+    <span class="grow" id="lb-cap-text"></span>
+    <button class="btn" id="lb-copy" type="button">주소 복사</button>
   </div>
 </div>
 
-<!-- ===================== 방 공유 링크 모달 ===================== -->
-<div id="share-modal" class="modal-backdrop" hidden>
-  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="share-modal-title">
-    <div class="modal-head">
-      <h2 id="share-modal-title">방 공유 링크</h2>
-      <button type="button" class="btn-x modal-close" data-close="share-modal" aria-label="닫기">✕</button>
+<!-- ===================== 전 · 후 비교 ===================== -->
+<div id="compare-root" class="compare-root" hidden>
+  <div class="compare-head">
+    <h2>전 · 후 나란히 보기</h2>
+    <button class="lb-x" id="compare-close" type="button" aria-label="닫기">✕</button>
+  </div>
+  <div class="compare-grid">
+    <div class="compare-cell">
+      <div class="clabel">전 (Before)</div>
+      <img id="cmp-a" alt="전 이미지">
+      <select id="cmp-a-sel" aria-label="전 이미지 고르기" hidden></select>
     </div>
-    <div class="modal-body">
-      <p class="modal-desc">다른 브라우저·다른 AI 브라우저 에이전트가 이 회의실에 바로 들어올 수 있는 주소입니다.</p>
-      <label class="check-item share-toggle">
-        <input id="share-include-code" type="checkbox" checked> 비밀번호 코드 포함 (#code=…)
-      </label>
-      <p id="share-warning" class="share-warning">⚠ 코드가 포함된 링크를 받은 사람은 비밀번호 입력 없이 바로 입장할 수 있습니다.</p>
-      <label class="sr-only" for="share-url">공유 링크</label>
-      <input id="share-url" type="text" readonly data-testid="share-url">
-      <p id="share-no-room" class="field-hint" hidden>아직 선택된 안건이 없어 회의실 메인 주소가 복사됩니다. 안건을 선택하면 해당 방으로 바로 연결됩니다.</p>
+    <div class="compare-cell">
+      <div class="clabel">후 (After)</div>
+      <img id="cmp-b" alt="후 이미지">
+      <select id="cmp-b-sel" aria-label="후 이미지 고르기" hidden></select>
     </div>
-    <div class="modal-foot">
-      <button type="button" class="btn btn-outline" data-close="share-modal">닫기</button>
-      <button id="share-copy-btn" type="button" class="btn btn-primary" data-testid="share-copy-btn">링크 복사</button>
-    </div>
+  </div>
+  <div class="compare-tap">
+    <button id="cmp-swap" type="button">전 ↔ 후 바꾸기</button>
   </div>
 </div>
 
-<!-- ===================== 비밀번호 변경 모달 ===================== -->
-<div id="passcode-modal" class="modal-backdrop" hidden>
-  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="passcode-modal-title">
-    <div class="modal-head">
-      <h2 id="passcode-modal-title">비밀번호 변경</h2>
-      <button type="button" class="btn-x modal-close" data-close="passcode-modal" aria-label="닫기">✕</button>
-    </div>
-    <form id="passcode-form" class="modal-body" novalidate>
-      <div class="field">
-        <label for="current-passcode">현재 비밀번호</label>
-        <input id="current-passcode" type="password" autocomplete="current-password" required data-testid="current-passcode">
-      </div>
-      <div class="field">
-        <label for="new-passcode">새 비밀번호 <span class="field-hint-inline">(4자 이상)</span></label>
-        <input id="new-passcode" type="password" autocomplete="new-password" required data-testid="new-passcode">
-      </div>
-      <div class="field">
-        <label for="confirm-passcode">새 비밀번호 확인</label>
-        <input id="confirm-passcode" type="password" autocomplete="new-password" required data-testid="confirm-passcode">
-      </div>
-      <p id="passcode-modal-error" class="field-error" role="alert" hidden></p>
-      <p class="field-hint">변경하면 기존 비밀번호로는 입장할 수 없습니다. 공유 링크를 쓰고 있었다면 새 코드로 다시 공유해야 합니다.</p>
-    </form>
-    <div class="modal-foot">
-      <button type="button" class="btn btn-outline" data-close="passcode-modal">취소</button>
-      <button id="passcode-change-submit" type="button" class="btn btn-primary" data-testid="passcode-change-submit">변경하기</button>
-    </div>
-  </div>
-</div>
-
-<div id="toast-container" class="toast-container" aria-live="polite"></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
 
 <script src="./app.js"></script>
 </body>
