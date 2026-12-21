@@ -94,6 +94,11 @@
     msgSig: '',
     summarySig: '',
     agendaListSig: '',
+    headSig: '',
+    boardSig: '',
+    pollSig: '',
+    filterSig: '',
+    spkSig: '',
     issuesDirty: false,
     scrollPending: false,
     lightbox: null,
@@ -495,7 +500,8 @@
   }
   function afterAgendaMutated(res) {
     if (!res || res.skipped) return;
-    ui.msgSig = ''; ui.summarySig = ''; ui.agendaListSig = '';
+    resetViewSigs();
+    ui.headSig = ''; ui.boardSig = ''; ui.pollSig = ''; ui.filterSig = ''; ui.spkSig = '';
     applyOverridesToMessages();
     renderAll();
   }
@@ -713,6 +719,10 @@
 
   /* ============================== 뷰 상태 / 스크롤 ============================== */
   function isWide() { return document.documentElement.hasAttribute('data-wide'); }
+  function resetViewSigs() {
+    ui.msgSig = ''; ui.summarySig = ''; ui.agendaListSig = '';
+    ui.headSig = ''; ui.boardSig = ''; ui.pollSig = ''; ui.filterSig = ''; ui.spkSig = '';
+  }
   function saveView() {
     try {
       if (ui.viewId) sessionStorage.setItem('rt_view', ui.viewId);
@@ -929,26 +939,30 @@
     const ag = currentAgenda();
     $('#chat-empty').hidden = !!ag;
     $('#chat-main').hidden = !ag;
-    if (!ag) return;
-    const sel = $('#agenda-select');
-    sel.innerHTML = '';
-    state.agendas.forEach((a) => {
-      const o = document.createElement('option');
-      o.value = a.id; o.textContent = a.title || '(제목 없음)';
-      if (a.id === ag.id) o.selected = true;
-      sel.appendChild(o);
-    });
-    setText('#chat-title', ag.title || '(제목 없음)');
-    const curStatus = STATUSES.includes(ag.status) ? ag.status : '진행 중';
-    const pills = $('#status-pills'); pills.innerHTML = '';
-    STATUSES.forEach((s) => {
-      const b = h('button', 'pill st-' + s.replace(/\s+/g, '') + (curStatus === s ? ' active' : ''), s);
-      b.type = 'button';
-      b.setAttribute('aria-pressed', curStatus === s ? 'true' : 'false');
-      b.onclick = () => { if (curStatus !== s) setAgendaStatus(s); };
-      pills.appendChild(b);
-    });
-    setText('#chat-round', '제 ' + (Number(ag.round_num) || 1) + '차');
+    if (!ag) { ui.headSig = ''; return; }
+    const headSig = JSON.stringify([ag.id, ag.title, ag.status || '', ag.round_num || 1, state.agendas.map((a) => [a.id, a.title])]);
+    if (ui.headSig !== headSig) {
+      ui.headSig = headSig;
+      const sel = $('#agenda-select');
+      sel.innerHTML = '';
+      state.agendas.forEach((a) => {
+        const o = document.createElement('option');
+        o.value = a.id; o.textContent = a.title || '(제목 없음)';
+        if (a.id === ag.id) o.selected = true;
+        sel.appendChild(o);
+      });
+      setText('#chat-title', ag.title || '(제목 없음)');
+      const curStatus = STATUSES.includes(ag.status) ? ag.status : '진행 중';
+      const pills = $('#status-pills'); pills.innerHTML = '';
+      STATUSES.forEach((s) => {
+        const b = h('button', 'pill st-' + s.replace(/\s+/g, '') + (curStatus === s ? ' active' : ''), s);
+        b.type = 'button';
+        b.setAttribute('aria-pressed', curStatus === s ? 'true' : 'false');
+        b.onclick = () => { if (curStatus !== s) setAgendaStatus(s); };
+        pills.appendChild(b);
+      });
+      setText('#chat-round', '제 ' + (Number(ag.round_num) || 1) + '차');
+    }
     renderBoard();
     renderPolls();
     renderFilterChips();
@@ -960,10 +974,13 @@
 
   function renderBoard() {
     const ag = currentAgenda(); if (!ag) return;
+    const meta = getMeta(ag);
+    const boardSig = JSON.stringify([ag.id, meta.conclusion, meta.conclusion_auto, meta.todos, ui.boardOpen, ui.editingConclusion]);
+    if (ui.boardSig === boardSig) return;
+    ui.boardSig = boardSig;
     const card = $('#board-card');
     card.classList.toggle('closed', !ui.boardOpen);
     $('#board-toggle').setAttribute('aria-expanded', ui.boardOpen ? 'true' : 'false');
-    const meta = getMeta(ag);
     const todos = meta.todos;
     const done = todos.filter((t) => t.done).length;
     setText('#board-sub', todos.length ? ('할 일 ' + done + '/' + todos.length + ' 완료' + (meta.conclusion ? '' : ' · 결론 미작성')) : '할 일과 최종 결론을 여기에 모아 둬요');
@@ -1056,9 +1073,13 @@
   }
 
   function renderPolls() {
-    const ag = currentAgenda(); const wrap = $('#polls-wrap'); wrap.innerHTML = '';
-    if (!ag) return;
+    const ag = currentAgenda(); const wrap = $('#polls-wrap');
+    if (!ag) { wrap.innerHTML = ''; ui.pollSig = ''; return; }
     const meta = getMeta(ag); const sp = speakerOf();
+    const pollSig = JSON.stringify([ag.id, meta.polls, sp.name, ui.confirmPollDelete]);
+    if (ui.pollSig === pollSig) return;
+    ui.pollSig = pollSig;
+    wrap.innerHTML = '';
     meta.polls.forEach((pl) => {
       const options = Array.isArray(pl.options) ? pl.options : [];
       const votes = (pl.votes && typeof pl.votes === 'object') ? pl.votes : {};
@@ -1133,6 +1154,10 @@
   }
 
   function renderFilterChips() {
+    const ag = currentAgenda();
+    const filterSig = JSON.stringify([ag ? ag.id : '', state.messages.map((m) => m.author + ':' + (m.starred ? 1 : 0)), ui.filterAuthor, ui.filterStar, Array.from(state.cm.entries())]);
+    if (ui.filterSig === filterSig) return;
+    ui.filterSig = filterSig;
     const box = $('#filter-chips'); box.innerHTML = '';
     const msgs = state.messages;
     const all = h('button', 'chip' + (!ui.filterAuthor && !ui.filterStar ? ' active' : ''));
@@ -1175,7 +1200,12 @@
     return { kind: 'me', name: nick, role: roleForName(nick, currentAgenda()) };
   }
   function renderSpeakerChips() {
-    const box = $('#speaker-chips'); box.innerHTML = '';
+    const box = $('#speaker-chips');
+    const agS = currentAgenda();
+    const spkSig = JSON.stringify([agS ? agS.id : '', ui.speaker, myNickSafe(), agS ? getMeta(agS).presets : {}, agS ? getMeta(agS).participants_custom : [], Array.from(state.cm.entries())]);
+    if (ui.spkSig === spkSig) return;
+    ui.spkSig = spkSig;
+    box.innerHTML = '';
     const nick = myNickSafe();
     const me = h('button', 'chip pal-' + colorOf(nick) + (ui.speaker.kind === 'me' ? ' active' : ''));
     me.type = 'button';
@@ -1692,7 +1722,7 @@
         return true;
       });
       if (created && res && !res.skipped) {
-        ui.msgSig = ''; ui.summarySig = ''; ui.agendaListSig = '';
+        resetViewSigs();
         applyOverridesToMessages();
         renderAll();
         toast(trigger === 'auto' ? '5분이 지나 방금 대화를 통합 요약으로 정리했어요' : '통합 요약을 만들었어요');
@@ -1748,6 +1778,7 @@
         const cs = $('#chat-search'); if (cs) cs.value = '';
         ui.replyTo = null; ui.editingConclusion = false; ui.editingSummaryId = null; ui.issuesDirty = false;
         ui.msgSig = ''; ui.summarySig = '';
+        ui.headSig = ''; ui.boardSig = ''; ui.pollSig = ''; ui.filterSig = ''; ui.spkSig = '';
         if (state.agendaId) { try { sessionStorage.setItem('rt_room', state.agendaId); } catch (e) {} }
       }
       const ag = currentAgenda();
@@ -1780,7 +1811,8 @@
     ui.filterAuthor = null; ui.filterStar = false; ui.chatQuery = '';
     const cs = $('#chat-search'); if (cs) cs.value = '';
     ui.replyTo = null; ui.editingConclusion = false; ui.editingSummaryId = null; ui.issuesDirty = false;
-    ui.msgSig = ''; ui.summarySig = ''; ui.agendaListSig = '';
+    resetViewSigs();
+    ui.headSig = ''; ui.boardSig = ''; ui.pollSig = ''; ui.filterSig = ''; ui.spkSig = '';
     updateUrl(); saveView();
     const ag = currentAgenda();
     state.messages = (state.msgCache[id] && state.msgCache[id].rows) ? state.msgCache[id].rows.slice() : [];
@@ -2122,7 +2154,7 @@
           ui.filterAuthor = null; ui.filterStar = false; ui.chatQuery = '';
           ui.replyTo = null; ui.editingConclusion = false; ui.editingSummaryId = null; ui.issuesDirty = false;
           ui.statusFilter = '전체'; ui.agendaQuery = ''; const as = $('#agenda-search'); if (as) as.value = '';
-          ui.msgSig = ''; ui.summarySig = ''; ui.agendaListSig = '';
+          resetViewSigs();
           updateUrl(); saveView();
           await refreshAll(false);
           renderAll();
@@ -2207,7 +2239,7 @@
           });
           closeSheet();
           if (row && row.id) replaceAgendaRow(row);
-          ui.msgSig = ''; ui.summarySig = ''; ui.agendaListSig = '';
+          resetViewSigs();
           await refreshAll(false);
           renderAll();
           toast('안건 설정을 저장했어요');
@@ -2222,7 +2254,7 @@
           await rpc('rt_delete_agenda', { p_code: state.code, p_id: ag.id });
           closeSheet();
           if (state.agendaId === ag.id) { state.agendaId = null; state.messages = []; try { sessionStorage.removeItem('rt_room'); } catch (e) {} }
-          ui.msgSig = ''; ui.summarySig = ''; ui.agendaListSig = '';
+          resetViewSigs();
           updateUrl();
           await refreshAll(false);
           renderAll();
@@ -2544,7 +2576,7 @@
           });
         } catch (e) { /* 참여자 자동 등록 실패는 발언 등록에 영향 주지 않음 */ }
       }
-      ui.msgSig = ''; ui.summarySig = ''; ui.agendaListSig = '';
+      resetViewSigs();
       await refreshAll(false);
       renderAll();
       scrollToBottom();
