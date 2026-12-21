@@ -85,9 +85,10 @@ img{max-width:100%}
 .tab.active{background:var(--key);color:var(--on-key)}
 
 /* ============ 공통 ============ */
-.cols{padding:0 12px 24px}
+.cols{padding:0 12px}
 .view{display:none}
 .view.active{display:block}
+#view-agendas,#view-summary{padding-bottom:24px}
 .col-title{display:none;font-size:17px;font-weight:800;margin:0 0 10px}
 .card{background:var(--card);border-radius:var(--r);padding:16px}
 .stack{display:flex;flex-direction:column;gap:14px}
@@ -263,27 +264,36 @@ textarea.field{min-height:96px;resize:vertical}
 .empty-inline{background:var(--card);border-radius:18px;padding:24px 18px;text-align:center;color:var(--quiet);font-size:14.5px;line-height:1.65}
 .empty-inline h3{font-size:16.5px;color:var(--text);margin:0 0 6px}
 
-/* 입력창 */
-.composer{position:sticky;bottom:0;z-index:30;background:var(--ground);margin:8px -12px 0;padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
-.composer-inner{background:var(--card);border-radius:20px;padding:12px}
-.reply-preview{display:flex;align-items:center;gap:8px;background:var(--fill);border-radius:12px;padding:8px 10px;margin-bottom:8px}
+/* 입력창 (한 줄 슬림 바 + (+) 부가 옵션 펼침) */
+.composer{position:sticky;bottom:0;z-index:30;background:var(--ground);margin:8px -12px 0;padding:6px 12px calc(6px + env(safe-area-inset-bottom));min-width:0}
+.composer-inner{background:var(--card);border-radius:24px;padding:4px;min-width:0}
+.composer-row{display:flex;align-items:flex-end;gap:6px;min-width:0}
+.composer-toggle{position:relative;flex:none;width:44px;height:44px;border-radius:50%;background:var(--fill);color:var(--text);display:inline-flex;align-items:center;justify-content:center;transition:background .15s ease-out}
+.composer-toggle .ico{display:block;font-size:24px;font-weight:500;line-height:1;transition:transform .18s ease-out}
+.composer-toggle.open{background:var(--key);color:var(--on-key)}
+.composer-toggle.open .ico{transform:rotate(45deg)}
+.composer-toggle.has-state::after{content:"";position:absolute;top:6px;right:6px;width:9px;height:9px;border-radius:50%;background:var(--warn);box-shadow:0 0 0 2px var(--card)}
+.composer textarea.field{flex:1 1 0%;width:auto;min-width:0;height:44px;min-height:44px;max-height:100px;padding:10px 14px;margin:0;border-radius:16px;background:var(--fill);line-height:24px;resize:none;overflow-y:hidden}
+.composer-row #send-btn{flex:none;min-height:44px;height:44px;padding:0 14px;border-radius:16px}
+.composer-extra{display:flex;flex-direction:column;gap:8px;min-width:0;padding:6px 4px 10px;margin:0 0 2px;border-bottom:1px solid var(--fill2)}
+.reply-preview{display:flex;align-items:center;gap:8px;background:var(--fill);border-radius:14px;padding:4px 6px 4px 10px;margin:0 4px 6px}
 .reply-preview .rp-text{flex:1;min-width:0;font-size:13px;font-weight:700;color:var(--quiet);line-height:1.4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .reply-preview .icon-btn{width:40px;height:40px;font-size:14px;background:transparent}
-.speaker-row{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.speaker-row{display:flex;align-items:center;gap:8px;margin-bottom:8px;min-width:0}
 .speaker-lbl{font-size:12.5px;font-weight:800;color:var(--quiet);white-space:nowrap}
 .speaker-row .chips{padding-bottom:2px}
-.composer textarea.field{min-height:70px;max-height:180px;margin-bottom:8px;background:var(--fill)}
 .composer .f-row{margin-bottom:8px}
 .composer .f-row .field{min-height:42px;padding:8px 14px;font-size:15px}
+.composer-extra .speaker-row,.composer-extra .f-row,.composer-extra .link-row,.composer-extra .review-panel,.composer-extra .pending-imgs,.composer-extra .speaker-other-row{margin-bottom:0}
 .pending-imgs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
 .pend{position:relative;width:72px;height:72px;border-radius:12px;overflow:hidden;background:var(--fill)}
 .pend img{width:100%;height:100%;object-fit:cover;display:block}
 .pend button{position:absolute;top:0;right:0;width:28px;height:28px;border-radius:0 0 0 10px;background:rgb(0 0 0 / .62);color:#fff;font-size:13px;font-weight:800;line-height:1}
-.composer-actions{display:flex;gap:8px;align-items:center}
+.composer-actions{display:flex;gap:6px;align-items:center;min-width:0}
 .composer-actions .btn{flex:none}
-.composer-actions #send-btn{flex:1}
-.link-row{display:flex;gap:8px;margin-bottom:8px}
-.link-row .field{min-height:44px;font-size:15px}
+.composer-actions .type-select{flex:1;min-width:0}
+.link-row{display:flex;gap:8px;margin-bottom:8px;min-width:0}
+.link-row .field{flex:1;min-width:0;min-height:44px;font-size:15px}
 .link-row .btn{flex:none}
 .file-label{position:relative;overflow:hidden}
 .file-label input{position:absolute;inset:0;opacity:0;font-size:200px;cursor:pointer}
@@ -378,8 +388,9 @@ html[data-wide] body{height:100dvh;overflow:hidden;display:flex;flex-direction:c
 html[data-wide] .head-wrap{position:static}
 html[data-wide] .cols{flex:1;min-height:0;display:grid;grid-template-columns:minmax(280px,320px) minmax(0,1fr) minmax(320px,380px);gap:18px;padding:0 18px 16px;overflow:hidden;max-width:1500px;margin:0 auto;width:100%}
 html[data-wide] .view{display:block !important;overflow-y:auto;min-width:0;padding:0 4px 20px}
+html[data-wide] #view-chat{padding-bottom:0}
 html[data-wide] .col-title{display:block}
-html[data-wide] .composer{position:sticky;margin:8px -4px 0;padding:10px 0 0;background:transparent}
+html[data-wide] .composer{position:sticky;margin:8px -4px 0;padding:8px 0 0;background:transparent}
 html[data-wide] .sheet-root{align-items:center}
 html[data-wide] .sheet{border-radius:24px;max-height:84dvh}
 html[data-wide] .toast{bottom:32px}
@@ -493,11 +504,11 @@ button{font-family:inherit}
 .radio-item{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:600;color:var(--text);cursor:pointer;min-height:36px}
 .radio-item input{width:17px;height:17px;accent-color:var(--key)}
 .file-label{position:relative;overflow:hidden}
-.composer-actions .type-select{min-width:0;max-width:92px}
+.composer-actions .type-select{min-width:0;max-width:none}
 @media (max-width:420px){
   .composer-actions{gap:6px}
-  .composer-actions .btn{padding:0 9px;font-size:13px}
-  .composer-actions .type-select{max-width:76px;font-size:13px;padding:0 4px}
+  .composer-actions .btn{padding:0 10px;font-size:13px}
+  .composer-actions .type-select{font-size:13.5px;padding:0 6px}
 }
 
 /* 통합 요약 목록 항목 */

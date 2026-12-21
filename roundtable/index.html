@@ -8,7 +8,7 @@
 <title>도어릿 AI 토론방 — doorlit.kr/roundtable</title>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="./style.css?v=20261221b">
+<link rel="stylesheet" href="./style.css?v=20261221c">
 </head>
 <body class="locked">
 
@@ -133,57 +133,64 @@
 
         <div id="msg-list" class="msg-list" data-testid="msg-list"></div>
 
-        <!-- 입력창 -->
+        <!-- 입력창: 한 줄 슬림 바 + (+) 부가 옵션 펼침 -->
         <div class="composer" id="composer">
           <div class="composer-inner">
             <div class="reply-preview" id="reply-preview" hidden>
               <span class="grow rp-text" id="reply-preview-text"></span>
               <button class="icon-btn" id="reply-cancel" type="button" aria-label="답글 취소">✕</button>
             </div>
-            <div class="speaker-row">
-              <span class="speaker-lbl">발언자</span>
-              <div class="chips" id="speaker-chips" role="group" aria-label="발언자 선택"></div>
-            </div>
-            <div class="speaker-other-row" id="other-name-row" hidden>
-              <input id="other-name-input" class="field" type="text" maxlength="24" placeholder="다른 이름으로 기록할 이름" autocomplete="off">
-              <button id="other-name-apply" class="btn sm key" type="button">적용</button>
-              <button id="other-name-cancel" class="btn sm" type="button">취소</button>
-            </div>
-            <textarea id="msg-body" class="field" placeholder="발언 내용을 붙여넣거나 입력하세요" enterkeyhint="enter" data-testid="msg-body"></textarea>
-            <div class="f-row">
-              <input id="msg-summary" class="field" type="text" placeholder="한 줄 요약 (비워 두면 본문에서 자동 추출)" maxlength="200" autocomplete="off" data-testid="msg-summary">
-            </div>
-            <div id="pending-images" class="pending-imgs" hidden></div>
-            <div class="link-row" id="link-row" hidden>
-              <input id="link-input" class="field" type="url" placeholder="이미지 주소(URL)를 붙여넣으세요" autocomplete="off" inputmode="url">
-              <button id="link-add" class="btn sm key" type="button">추가</button>
-            </div>
-            <div id="review-panel" class="review-panel" hidden>
-              <div class="review-head">상호 검수 항목 <span>해당 항목을 체크하고 합의 여부를 선택하세요</span></div>
-              <div class="review-checks">
-                <label class="check-item"><input type="checkbox" name="review_check" value="사실관계 오류 확인"> 사실관계 오류 확인</label>
-                <label class="check-item"><input type="checkbox" name="review_check" value="논리적 문제점 지적"> 논리적 문제점 지적</label>
-                <label class="check-item"><input type="checkbox" name="review_check" value="누락 사항 확인"> 누락 사항 확인</label>
-                <label class="check-item"><input type="checkbox" name="review_check" value="실현 가능성 검토"> 실현 가능성 검토</label>
-                <label class="check-item"><input type="checkbox" name="review_check" value="개선 방향 제안"> 개선 방향 제안</label>
+            <!-- 부가 옵션: (+) 버튼을 눌렀을 때만 위로 펼쳐짐 -->
+            <div class="composer-extra" id="composer-extra" hidden>
+              <div class="speaker-row">
+                <span class="speaker-lbl">발언자</span>
+                <div class="chips" id="speaker-chips" role="group" aria-label="발언자 선택"></div>
               </div>
-              <div class="agree-group">
-                <label class="radio-item"><input type="radio" name="agreement" value="합의"> 합의</label>
-                <label class="radio-item"><input type="radio" name="agreement" value="조건부 합의"> 조건부 합의</label>
-                <label class="radio-item"><input type="radio" name="agreement" value="미합의"> 미합의</label>
+              <div class="speaker-other-row" id="other-name-row" hidden>
+                <input id="other-name-input" class="field" type="text" maxlength="24" placeholder="다른 이름으로 기록할 이름" autocomplete="off">
+                <button id="other-name-apply" class="btn sm key" type="button">적용</button>
+                <button id="other-name-cancel" class="btn sm" type="button">취소</button>
+              </div>
+              <div class="f-row">
+                <input id="msg-summary" class="field" type="text" placeholder="한 줄 요약 (비워 두면 본문에서 자동 추출)" maxlength="200" autocomplete="off" data-testid="msg-summary">
+              </div>
+              <div id="pending-images" class="pending-imgs" hidden></div>
+              <div class="link-row" id="link-row" hidden>
+                <input id="link-input" class="field" type="url" placeholder="이미지 주소(URL)를 붙여넣으세요" autocomplete="off" inputmode="url">
+                <button id="link-add" class="btn sm key" type="button">추가</button>
+              </div>
+              <div id="review-panel" class="review-panel" hidden>
+                <div class="review-head">상호 검수 항목 <span>해당 항목을 체크하고 합의 여부를 선택하세요</span></div>
+                <div class="review-checks">
+                  <label class="check-item"><input type="checkbox" name="review_check" value="사실관계 오류 확인"> 사실관계 오류 확인</label>
+                  <label class="check-item"><input type="checkbox" name="review_check" value="논리적 문제점 지적"> 논리적 문제점 지적</label>
+                  <label class="check-item"><input type="checkbox" name="review_check" value="누락 사항 확인"> 누락 사항 확인</label>
+                  <label class="check-item"><input type="checkbox" name="review_check" value="실현 가능성 검토"> 실현 가능성 검토</label>
+                  <label class="check-item"><input type="checkbox" name="review_check" value="개선 방향 제안"> 개선 방향 제안</label>
+                </div>
+                <div class="agree-group">
+                  <label class="radio-item"><input type="radio" name="agreement" value="합의"> 합의</label>
+                  <label class="radio-item"><input type="radio" name="agreement" value="조건부 합의"> 조건부 합의</label>
+                  <label class="radio-item"><input type="radio" name="agreement" value="미합의"> 미합의</label>
+                </div>
+              </div>
+              <div class="composer-actions">
+                <label class="btn sm file-label">이미지<input id="file-input" type="file" accept="image/*" multiple></label>
+                <button id="link-btn" class="btn sm" type="button">링크</button>
+                <select id="msg-type" class="type-select" aria-label="메시지 유형" data-testid="msg-type">
+                  <option value="의견">의견</option>
+                  <option value="반론">반론</option>
+                  <option value="재반론">재반론</option>
+                  <option value="상호검수">상호검수</option>
+                  <option value="합의제안">합의제안</option>
+                  <option value="사용자지시">사용자지시</option>
+                </select>
               </div>
             </div>
-            <div class="composer-actions">
-              <label class="btn sm file-label">이미지<input id="file-input" type="file" accept="image/*" multiple></label>
-              <button id="link-btn" class="btn sm" type="button">링크</button>
-              <select id="msg-type" class="type-select" aria-label="메시지 유형" data-testid="msg-type">
-                <option value="의견">의견</option>
-                <option value="반론">반론</option>
-                <option value="재반론">재반론</option>
-                <option value="상호검수">상호검수</option>
-                <option value="합의제안">합의제안</option>
-                <option value="사용자지시">사용자지시</option>
-              </select>
+            <!-- 한 줄 입력 바: (+) [입력] [등록] -->
+            <div class="composer-row">
+              <button id="composer-toggle" class="composer-toggle" type="button" aria-label="입력 옵션 펼치기" aria-expanded="false" aria-controls="composer-extra" data-testid="composer-toggle"><span class="ico" aria-hidden="true">+</span></button>
+              <textarea id="msg-body" class="field" rows="1" placeholder="발언 내용을 입력하세요" enterkeyhint="enter" data-testid="msg-body"></textarea>
               <button id="send-btn" class="btn key" type="button" data-testid="send-btn">등록</button>
             </div>
           </div>
@@ -269,6 +276,6 @@
 
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-<script src="./app.js?v=20261221b"></script>
+<script src="./app.js?v=20261221c"></script>
 </body>
 </html>

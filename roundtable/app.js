@@ -1238,6 +1238,7 @@
       setTimeout(() => { try { inp.focus(); } catch (e) {} }, 20);
     };
     box.appendChild(other);
+    updateComposerState();
   }
   function renderReplyPreview() {
     const el = $('#reply-preview');
@@ -1248,7 +1249,7 @@
   }
   function renderPendingImages() {
     const box = $('#pending-images'); box.innerHTML = '';
-    if (!ui.pendingImages.length) { box.hidden = true; return; }
+    if (!ui.pendingImages.length) { box.hidden = true; updateComposerState(); return; }
     box.hidden = false;
     ui.pendingImages.forEach((im, i) => {
       const d = h('div', 'pend');
@@ -1258,6 +1259,7 @@
       d.appendChild(img); d.appendChild(x);
       box.appendChild(d);
     });
+    updateComposerState();
   }
 
   /* ============================== 렌더: 메시지 ============================== */
@@ -1755,8 +1757,10 @@
   function setTab(tab) {
     ui.tab = tab; saveView();
     renderTabs();
-    if (tab === 'chat' || isWide()) setTimeout(() => { $$('.msg').forEach(syncClamp); }, 0);
-    if (tab === 'chat' && ui.scrollPending) { ui.scrollPending = false; scrollToBottom(); }
+    const toBottom = tab === 'chat' && ui.scrollPending;
+    if (toBottom) ui.scrollPending = false;
+    if (tab === 'chat' || isWide()) setTimeout(() => { $$('.msg').forEach(syncClamp); if (toBottom) scrollToBottom(); }, 0);
+    if (toBottom) scrollToBottom();
     if (tab === 'agendas' || tab === 'summary') renderAgendas();
   }
   function startPolling() {
@@ -2445,7 +2449,32 @@
   function autosize() {
     const t = $('#msg-body'); if (!t) return;
     t.style.height = 'auto';
-    t.style.height = Math.min(t.scrollHeight, 180) + 'px';
+    const h = Math.min(Math.max(t.scrollHeight, 44), 100);
+    t.style.height = h + 'px';
+    t.style.overflowY = t.scrollHeight > 100 ? 'auto' : 'hidden';
+  }
+  function composerOpen() { const ex = $('#composer-extra'); return !!ex && !ex.hidden; }
+  function updateComposerState() {
+    const btn = $('#composer-toggle'); if (!btn) return;
+    const sp = speakerOf();
+    const typeEl = $('#msg-type');
+    const type = typeEl ? typeEl.value : '의견';
+    const parts = [];
+    if (sp.kind !== 'me') parts.push('발언자 ' + sp.name);
+    if (type && type !== '의견') parts.push('유형 ' + type);
+    if (ui.pendingImages.length) parts.push('이미지 ' + ui.pendingImages.length + '장');
+    btn.classList.toggle('has-state', parts.length > 0);
+    btn.setAttribute('aria-label', (composerOpen() ? '입력 옵션 접기' : '입력 옵션 펼치기') + (parts.length ? ' (' + parts.join(', ') + ')' : ''));
+  }
+  function setComposerOpen(open) {
+    const extra = $('#composer-extra'); if (!extra) return;
+    extra.hidden = !open;
+    const btn = $('#composer-toggle');
+    if (btn) {
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.classList.toggle('open', !!open);
+    }
+    updateComposerState();
   }
   function startReply(id) {
     ui.replyTo = id;
@@ -2558,7 +2587,10 @@
       ui.pendingImages = []; ui.replyTo = null;
       document.querySelectorAll('input[name="review_check"]').forEach((cb) => { cb.checked = false; });
       document.querySelectorAll('input[name="agreement"]').forEach((r) => { r.checked = false; });
+      const linkRow = $('#link-row'); if (linkRow) linkRow.hidden = true;
+      const otherRow = $('#other-name-row'); if (otherRow) otherRow.hidden = true;
       renderPendingImages(); renderReplyPreview();
+      setComposerOpen(false);
 
       // 처음 보는 이름이면 참여자 목록(participants_custom)에 색상/역할과 함께 등록
       const cur = currentAgenda();
@@ -2585,6 +2617,7 @@
       toast('등록 실패: ' + (e && e.message ? e.message : '오류'), 'bad');
     } finally {
       ui.posting = false; btn.disabled = false; btn.textContent = '등록';
+      autosize();
     }
   }
 
@@ -2736,6 +2769,7 @@
       if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); submitMessage(); }
     });
     $('#send-btn').onclick = submitMessage;
+    $('#composer-toggle').onclick = () => setComposerOpen(!composerOpen());
     $('#file-input').addEventListener('change', function () {
       const files = this.files;
       handleFiles(files).then(() => { $('#file-input').value = ''; });
@@ -2747,7 +2781,7 @@
     $('#link-add').onclick = addImageLink;
     $('#link-input').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); addImageLink(); } });
     $('#reply-cancel').onclick = () => { ui.replyTo = null; renderReplyPreview(); };
-    $('#msg-type').addEventListener('change', () => { $('#review-panel').hidden = $('#msg-type').value !== '상호검수'; });
+    $('#msg-type').addEventListener('change', () => { $('#review-panel').hidden = $('#msg-type').value !== '상호검수'; updateComposerState(); });
     $('#other-name-cancel').onclick = () => { $('#other-name-row').hidden = true; };
     $('#other-name-apply').onclick = () => {
       const v = sanitizeNick($('#other-name-input').value);
@@ -2780,6 +2814,7 @@
         if (!$('#compare-root').hidden) { closeCompare(); return; }
         if (!$('#lightbox').hidden) { closeLightbox(); return; }
         if (!$('#sheet-root').hidden && $('#sheet-close').hidden === false) { closeSheet(); return; }
+        if (composerOpen()) { setComposerOpen(false); return; }
       }
       if (!$('#lightbox').hidden && ui.lightbox) {
         if (e.key === 'ArrowLeft') $('#lb-prev').click();
